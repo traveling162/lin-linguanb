@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<title>中文練習簿</title>
+<meta name="claude:search" content="A Chinese homework notebook styled like green-ruled manuscript paper. A student signs in with their name, gets the textbook volume the teacher assigned, picks words, writes three to five sentences, adds personal words and practises typing pinyin with tones; records the corrected sentences aloud; a teacher corrects the sentences in red, listens to the recordings, sends them back, and manages students and word lists. Also: Mandarin writing practice, pinyin quiz, correction inbox.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101a15);--ink:light-dark(#17251e,#e9f1ec);--dim:light-dark(#52645a,#a3b7ab);--line:light-dark(#b9d6c6,#33503f);--soft:light-dark(#edf6f0,#1a2a21);--green:light-dark(#1d6b48,#2b8259);--gtext:light-dark(#1d6b48,#86d0a8);--red:light-dark(#c62f24,#ff8a7d);--redbg:light-dark(#fdeceA,#3a1d1a);--kai:"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}button{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 16px;cursor:pointer;touch-action:manipulation}
+button.go{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--gtext);outline-offset:2px}
+input,textarea,select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg)}
+h1,h2,h3,p{margin:0}h2{font:700 26px/1.25 var(--kai)}h3{font-size:17px}.dim{color:var(--dim);font-size:14px}
+main{max-width:720px;margin:auto;padding:20px 16px 120px}section{margin-bottom:28px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grow{flex:1}.gap{display:grid;gap:12px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--green);color:#fff;padding:12px max(16px,calc(50vw - 344px))}header h1{font:700 22px/1.3 var(--kai)}
+#demo{background:var(--soft);padding:8px max(16px,calc(50vw - 344px));font-size:14px}#demo button{min-height:44px;padding:4px 14px}#demo [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}
+nav button{flex:1;max-width:220px;border:0;border-radius:0;min-height:60px;border-top:3px solid transparent;color:var(--dim)}nav [aria-current=page]{color:var(--gtext);font-weight:700;border-top-color:var(--green)}
+.badge{display:inline-block;min-width:22px;padding:0 6px;border-radius:11px;background:var(--red);color:var(--bg);font-size:13px;line-height:22px;margin-left:4px;font-weight:700}
+#out,#tin{background:none;color:#fff;border-color:#fff}header :focus-visible{outline-color:#fff}
+.login{max-width:420px;margin:6vh auto 0}.login h2{font-size:34px}.login input{font:400 28px/1.4 var(--kai);text-align:center;border:2px solid var(--green);min-height:72px}.login .go{min-height:54px;font-size:18px}
+</style>
+<div id="demo" hidden><div class="row"><span class="grow">示範版：可以隨便試，關掉就清空。</span><button data-act="role" data-v="s">學生</button><button data-act="role" data-v="t">老師</button></div></div>
+<header class="row"><h1 class="grow">中文練習簿</h1><span id="who"></span><button id="tin" data-act="role" data-v="t" hidden>老師</button><button id="out" data-act="logout" hidden>登出</button></header>
+<style>
+.lessons{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}.lessons button{flex:none}.lessons [aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.words{display:flex;flex-wrap:wrap;gap:8px}.words button{font:400 21px/1.3 var(--kai);padding:7px 13px}.words .used{background:var(--soft);color:var(--gtext)}.words .used::after{content:"✓";font-size:14px;margin-left:5px}.words .now{border:2px solid var(--green)}
+.sheet{border:2px solid var(--line);border-radius:4px}.sent{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:12px 14px;border:0;border-bottom:1px solid var(--line);width:100%;text-align:left;border-radius:0;background:none}.sent:last-child{border-bottom:0}
+.sent b{font:700 20px/1.5 var(--kai);color:var(--gtext)}.sent span{font:400 20px/1.5 var(--kai);overflow-wrap:anywhere}.sent.empty{min-height:56px}
+.cells{display:flex;gap:0;flex-wrap:wrap}.cell{width:72px;height:72px;margin:0 -1px -1px 0;border:1px solid var(--green);display:grid;place-items:center;font:400 50px/1 var(--kai);background:linear-gradient(var(--line),var(--line)) 50% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
+dialog{border:0;padding:20px 16px 24px;width:100%;max-width:640px;margin:auto auto 0;border-radius:14px 14px 0 0;background:var(--bg);color:var(--ink);max-height:92dvh;overflow:auto}dialog::backdrop{background:#0008}@media(min-width:700px){dialog{margin:auto;border-radius:14px}}
+textarea{font:400 20px/1.7 var(--kai);resize:vertical;min-height:104px}
+.syls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.syl{display:grid;gap:8px;justify-items:center;width:104px}.syl .cell{width:104px;height:104px;font-size:74px}.syl input{text-align:center;font-size:22px;padding:8px 2px}.syl .pv{min-height:34px;font-size:24px;line-height:34px;color:var(--gtext)}.syl .on{border:2px solid var(--green)}
+.tones{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:440px;margin:16px auto}.tones button{padding:4px 0;font-size:22px;line-height:1.2}.tones small{display:block;font-size:13px}.tones [aria-pressed=true]{background:var(--green);color:#fff}
+del{color:var(--red);text-decoration-thickness:2px}ins{color:var(--red);font-weight:700;text-decoration-thickness:2px;text-underline-offset:4px}
+.fix{padding:14px 0;border-bottom:1px solid var(--line);display:grid;gap:8px}.fix:last-child{border:0}.fix p.s{font:400 21px/1.6 var(--kai);overflow-wrap:anywhere}.note{color:var(--red);white-space:pre-wrap;overflow-wrap:anywhere}.ok{color:var(--gtext);font-weight:700}
+.bad{background:var(--redbg)}.res{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}.res b{font:700 24px/1.4 var(--kai)}
+.item{display:flex;width:100%;text-align:left;justify-content:space-between;gap:12px;align-items:center;margin-bottom:8px;padding:12px 14px}.item span{overflow:hidden;text-overflow:ellipsis}
+.bar{display:grid;grid-template-columns:120px 1fr 40px;gap:10px;align-items:center;font-size:15px}.bar i{display:block;height:12px;background:var(--red);border-radius:2px}
+audio{width:100%;height:44px;display:block}.big{font:400 clamp(28px,8vw,38px)/1.55 var(--kai);text-align:center;overflow-wrap:anywhere;padding:22px 8px}
+.mic{min-height:64px;font-size:19px}.mic.on{background:var(--red);border-color:var(--red);color:var(--bg)}
+.pickr{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;font:400 19px/1.55 var(--kai);cursor:pointer;overflow-wrap:anywhere}.pickr input{width:24px;height:24px;min-height:0;accent-color:var(--green)}
+.todo{background:var(--soft);padding:12px 14px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.todo button{flex:none}
+#app .day{font:700 20px/1.4 var(--kai);color:var(--gtext);margin:22px 0 8px}
+.card{display:block;width:100%;text-align:left;padding:10px 14px 12px;margin-bottom:8px}.card .top{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--dim);margin-bottom:4px}
+.card .ln{display:grid;grid-template-columns:minmax(0,4.2em) 1fr;gap:10px;font:400 19px/1.55 var(--kai);padding:3px 0;overflow-wrap:anywhere}.card .ln b{color:var(--gtext)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;z-index:9;width:max-content;max-width:90vw}
+</style>
+<main id="app"><p>載入中…</p></main>
+<nav id="nav" aria-label="主選單"></nav>
+<dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
+<script>
+// ★ 部署後，把 Apps Script 的網址貼在引號裡。空白時是示範版。
+const API_URL='https://script.google.com/macros/s/AKfycbwB_ZRmKhZAI24uSiA5O39jqvJjE3BIm7r_pOrMA3VFo9XCqpkWo07wST4d90K0KRi9Bw/exec';
+</script>
+<script>
+// 內建教材。其他版本和冊數放在試算表的「教材」分頁。
+const BOOK0_VER='新版實用視聽華語',BOOK0_VOL='2';
+const BOOK0=[
+{title:"我生病了",words:[
+["生病","sheng1bing4","to get sick"],
+["病","bing4","illness"],
+["病了","bing4le5","to become ill"],
+["週末","zhou1mo4","weekend"],
+["怎麼了","zen3me5le5","What's wrong?"],
+["舒服","shu1fu2","comfortable, well"],
+["禮拜","li3bai4","week"],
+["禮拜天","li3bai4tian1","Sunday"],
+["醫生","yi1sheng1","doctor"],
+["感冒","gan3mao4","to have a cold; a cold"],
+["沒關係","mei2guan1xi5","never mind, no problem"],
+["不必","bu2bi4","don't have to"],
+["藥","yao4","medicine"],
+["就","jiu4","then, right away"],
+["沒事兒","mei2shir4","it's nothing"],
+["好了","hao3le5","to be well again"],
+["放假","fang4jia4","to have a vacation"],
+["打算","da3suan4","to plan to"],
+["鄉下","xiang1xia4","countryside"],
+["也許","ye3xu3","perhaps"],
+["可能","ke3neng2","possibly; possible"],
+["山","shan1","mountain"],
+["滑雪","hua2xue3","to ski"],
+["雪","xue3","snow"],
+["下雪","xia4xue3","to snow"],
+["得","dei3","must, have to"],
+["特別","te4bie2","especially"],
+["小心","xiao3xin1","to be careful"],
+["心","xin1","heart"],
+["放心","fang4xin1","to be at ease, not worry"],
+["頭","tou2","head"],
+["痛","tong4","to hurt"],
+["壞了","huai4le5","broken, out of order"],
+["壞","huai4","bad"],
+["忘","wang4","to forget"]]},
+{title:"到那裡去怎麼走？",words:[
+["郵局","you2ju2","post office"],
+["往","wang3","toward"],
+["一直","yi4zhi2","straight; continuously"],
+["第","di4","(prefix for ordinal numbers)"],
+["十字路口","shi2zi4lu4kou3","intersection"],
+["路口","lu4kou3","street entrance, corner"],
+["右","you4","right (side)"],
+["轉","zhuan3","to turn"],
+["經過","jing1guo4","to pass by"],
+["百貨公司","bai3huo4gong1si1","department store"],
+["再","zai4","then (after that)"],
+["要是","yao4shi4","if"],
+["幫","bang1","to help"],
+["幫忙","bang1mang2","to help, do a favor"],
+["城市","cheng2shi4","city"],
+["城","cheng2","city, city wall"],
+["市","shi4","city; market"],
+["西部","xi1bu4","western part"],
+["西","xi1","west"],
+["部","bu4","part, area"],
+["東部","dong1bu4","eastern part"],
+["東","dong1","east"],
+["台北","tai2bei3","Taipei"],
+["北","bei3","north"],
+["直飛","zhi2fei1","to fly directly"],
+["然後","ran2hou4","and then"],
+["先","xian1","first"],
+["離開","li2kai1","to leave"],
+["起飛","qi3fei1","to take off (plane)"],
+["不客氣","bu2ke4qi4","you're welcome"],
+["客氣","ke4qi4","polite"],
+["南","nan2","south"],
+["海","hai3","sea, ocean"],
+["高","gao1","tall, high"],
+["河","he2","river"],
+["條","tiao2","(measure word: rivers, roads, fish)"],
+["左","zuo3","left (side)"],
+["街","jie1","street"],
+["吧","ba5","(particle: suggestion or request)"]]},
+{title:"請您給我們介紹幾個菜",words:[
+["給","gei3","for, to"],
+["介紹","jie4shao4","to introduce"],
+["謝","xie4","(a surname)"],
+["錢","qian2","(a surname)"],
+["點菜","dian3cai4","to order food"],
+["魚","yu2","fish"],
+["非常","fei1chang2","very, extremely"],
+["對","dui4","to, toward"],
+["牛肉","niu2rou4","beef"],
+["牛","niu2","cow, cattle"],
+["肉","rou4","meat"],
+["青菜","qing1cai4","green vegetables"],
+["雞","ji1","chicken"],
+["湯","tang1","soup"],
+["信","xin4","letter"],
+["替","ti4","for, in place of"],
+["問……好","wen4hao3","to send regards to"],
+["方","fang1","(a surname)"],
+["這麼","zhe4me5","so, like this"],
+["那麼","na4me5","like that, in that way"],
+["自己","zi4ji3","oneself"],
+["哪裡","na3li3","(modest reply to praise)"],
+["碗","wan3","bowl; bowl of"],
+["飽","bao3","full (after eating)"],
+["大家","da4jia1","everyone"],
+["慢用","man4yong4","enjoy your meal"],
+["水果","shui3guo3","fruit"],
+["筷子","kuai4zi5","chopsticks"],
+["刀叉","dao1cha1","knife and fork"],
+["刀","dao1","knife"],
+["刀子","dao1zi5","knife"],
+["叉","cha1","fork"],
+["叉子","cha1zi5","fork"],
+["湯匙","tang1chi2","soup spoon"],
+["句","ju4","(measure word: sentences)"],
+["句子","ju4zi5","sentence"],
+["封","feng1","(measure word: letters)"],
+["毛筆","mao2bi3","writing brush"],
+["用","yong4","to use; with"],
+["有用","you3yong4","useful"]]},
+{title:"請她回來以後，給我打電話",words:[
+["以後","yi3hou4","after; afterwards"],
+["打電話","da3dian4hua4","to make a phone call"],
+["電話","dian4hua4","telephone; phone call"],
+["喂","wei2","hello (on the phone)"],
+["借","jie4","to borrow; to lend"],
+["以前","yi3qian2","before; ago"],
+["大概","da4gai4","probably"],
+["麻煩","ma2fan2","to trouble; troublesome"],
+["煩","fan2","annoyed; to annoy"],
+["告訴","gao4su4","to tell"],
+["過","guo4","(suffix: past experience)"],
+["記得","ji4de5","to remember"],
+["中學","zhong1xue2","middle school"],
+["又","you4","again (in the past)"],
+["認識","ren4shi4","to know, recognize"],
+["認得","ren4de5","to recognize"],
+["次","ci4","(measure word: times)"],
+["本來","ben3lai2","originally"],
+["後來","hou4lai2","later on"],
+["恐怕","kong3pa4","I'm afraid that"],
+["怕","pa4","to be afraid of"],
+["決定","jue2ding4","to decide"],
+["接電話","jie1dian4hua4","to answer the phone"],
+["見面","jian4mian4","to meet (someone)"],
+["留","liu2","to leave (a message); to stay"],
+["字條","zi4tiao2","a note"],
+["號碼","hao4ma3","number"],
+["從前","cong2qian2","formerly, in the past"],
+["洗","xi3","to wash"],
+["手","shou3","hand"],
+["高興","gao1xing4","happy, glad"],
+["郵差","you2chai1","mail carrier"],
+["義大利","yi4da4li4","Italy"],
+["頭","tou2","first (few)"]]},
+{title:"華語跟法語一樣好聽",words:[
+["華語","hua2yu3","Chinese (language)"],
+["法語","fa3yu3","French (language)"],
+["語","yu3","language (word part)"],
+["一樣","yi2yang4","the same"],
+["樣","yang4","appearance; kind of"],
+["樣子","yang4zi5","appearance, shape"],
+["世界","shi4jie4","the world"],
+["語言","yu3yan2","language"],
+["語法","yu3fa3","grammar"],
+["辦法","ban4fa3","way, method"],
+["比","bi3","to compare; than"],
+["像","xiang4","to be like, resemble"],
+["一切","yi2qie4","everything"],
+["好像","hao3xiang4","to seem, to be like"],
+["瘦","shou4","thin (person)"],
+["比較","bi3jiao4","comparatively; to compare"],
+["歲","sui4","years old"],
+["日子","ri4zi5","day, days"],
+["功課","gong1ke4","homework, schoolwork"],
+["聰明","cong1ming2","intelligent"],
+["用功","yong4gong1","hard-working (in study)"],
+["年紀","nian2ji4","age"],
+["不得了","bu4de2liao3","extremely"],
+["更","geng4","even more"],
+["極了","ji2le5","extremely"],
+["胖","pang4","fat"],
+["長","chang2","long"],
+["短","duan3","short (length)"],
+["矮","ai3","short (height)"],
+["多（麼）","duo2me5","how (nice, big…)"],
+["公分","gong1fen1","centimeter"],
+["公里","gong1li3","kilometer"],
+["里","li3","Chinese mile"],
+["英里","ying1li3","mile"],
+["公尺","gong1chi3","meter"],
+["尺","chi3","ruler; Chinese foot"],
+["英尺","ying1chi3","foot (length)"],
+["重","zhong4","heavy"],
+["公斤","gong1jin1","kilogram"],
+["笨","ben4","stupid"]]},
+{title:"歡迎你們搬來",words:[
+["歡迎","huan1ying2","welcome"],
+["搬","ban1","to move (things)"],
+["搬家","ban1jia1","to move house"],
+["林","lin2","(a surname)"],
+["陳","chen2","(a surname)"],
+["出去","chu1qu4","to go out"],
+["出","chu1","to go or come out"],
+["出來","chu1lai2","to come out"],
+["超級市場","chao1ji2shi4chang3","supermarket"],
+["超市","chao1shi4","supermarket"],
+["市場","shi4chang3","market"],
+["場","chang3","site, field"],
+["接","jie1","to pick up (someone)"],
+["機場","ji1chang3","airport"],
+["送","song4","to see off; to deliver; to give"],
+["平常","ping2chang2","usually; ordinary"],
+["有空","you3kong4","to have free time"],
+["空","kong4","free time"],
+["需要","xu1yao4","to need"],
+["改天","gai3tian1","another day"],
+["改","gai3","to change, correct"],
+["談","tan2","to talk about"],
+["談話","tan2hua4","to talk"],
+["郊區","jiao1qu1","suburbs"],
+["市區","shi4qu1","urban area"],
+["區","qu1","district, area"],
+["地址","di4zhi3","address"],
+["拿","na2","to take, to hold"],
+["進來","jin4lai2","to come in"],
+["進","jin4","to enter"],
+["進去","jin4qu4","to go in"],
+["請進","qing3jin4","please come in"],
+["盤子","pan2zi5","plate"],
+["盤","pan2","(measure word: plates, dishes)"],
+["寄","ji4","to mail"],
+["跑","pao3","to run"],
+["放","fang4","to put, to place"],
+["出門","chu1men2","to go out (of the house)"],
+["頁","ye4","page"],
+["行","hang2","(measure word: lines, rows)"]]},
+{title:"你要把這張畫掛在哪裡？",words:[
+["把","ba3","(marks the object being handled)"],
+["掛","gua4","to hang"],
+["當中","dang1zhong1","in the middle"],
+["最好","zui4hao3","had better"],
+["窗戶","chuang1hu4","window"],
+["亮","liang4","bright"],
+["對面","dui4mian4","the opposite side"],
+["它","ta1","it"],
+["臥房","wo4fang2","bedroom"],
+["檯燈","tai2deng1","desk lamp"],
+["燈","deng1","lamp, light"],
+["帶","dai4","to bring"],
+["廚房","chu2fang2","kitchen"],
+["碗櫃","wan3gui4","kitchen cabinet"],
+["櫃","gui4","cabinet (word part)"],
+["櫃子","gui4zi5","cabinet"],
+["衣櫃","yi1gui4","closet"],
+["書架","shu1jia4","bookshelf"],
+["架","jia4","shelf, stand (word part)"],
+["架子","jia4zi5","shelf, rack"],
+["黑","hei1","dark, black"],
+["餓","e4","hungry"],
+["髒","zang1","dirty"],
+["鑰匙","yao4shi5","key"],
+["車庫","che1ku4","garage"],
+["車房","che1fang2","garage"],
+["關上","guan1shang4","to close, to shut"],
+["關","guan1","to close, turn off"],
+["不用","bu2yong4","need not"],
+["打開","da3kai1","to open, turn on"],
+["新聞","xin1wen2","news"],
+["聞","wen2","to smell"],
+["同學","tong2xue2","classmate"],
+["當然","dang1ran2","of course"],
+["宿舍","su4she4","dormitory"],
+["脫下來","tuo1xia4lai2","to take off"],
+["脫","tuo1","to take off (clothes)"],
+["扔","reng1","to throw"]]},
+{title:"他們在樓下等著我們呢",words:[
+["著","zhe5","(suffix: continuing action)"],
+["好了","hao3le5","ready"],
+["化妝","hua4zhuang1","to put on make-up"],
+["換","huan4","to change"],
+["黃色","huang2se4","yellow"],
+["黃","huang2","yellow"],
+["色","se4","color (word part)"],
+["漂亮","piao4liang4","pretty, beautiful"],
+["雙","shuang1","pair of"],
+["白","bai2","white"],
+["皮鞋","pi2xie2","leather shoes"],
+["皮","pi2","leather"],
+["鞋","xie2","shoe"],
+["鞋子","xie2zi5","shoes"],
+["涼","liang2","cool"],
+["涼快","liang2kuai4","pleasantly cool"],
+["外套","wai4tao4","coat, jacket"],
+["套","tao4","(measure word: suits, sets)"],
+["總是","zong3shi4","always"],
+["藍","lan2","blue"],
+["原來","yuan2lai2","originally; so it turns out"],
+["紅","hong2","red"],
+["年級","nian2ji2","grade in school"],
+["住校","zhu4xiao4","to live on campus"],
+["願意","yuan4yi4","to be willing to"],
+["故事","gu4shi4","story"],
+["忽然","hu1ran2","suddenly"],
+["只好","zhi3hao3","to have no choice but to"],
+["部分","bu4fen4","part, section"],
+["大部分","da4bu4fen4","most, the greater part"],
+["綠","lü4","green"],
+["草地","cao3di4","lawn"],
+["草","cao3","grass"],
+["顏色","yan2se4","color"],
+["開花","kai1hua1","to bloom"],
+["開","kai1","to bloom"],
+["花","hua1","flower"],
+["黑板","hei1ban3","blackboard"],
+["戴","dai4","to wear (hat, watch…)"]]},
+{title:"這個盒子裝得下嗎？",words:[
+["盒子","he2zi5","box"],
+["盒","he2","box of"],
+["裝","zhuang1","to fill, to load"],
+["準備","zhun3bei4","to prepare"],
+["野餐","ye3can1","picnic"],
+["餐","can1","meal"],
+["西餐","xi1can1","western food"],
+["炸雞","zha2ji1","fried chicken"],
+["炸","zha2","to deep-fry"],
+["紙","zhi3","paper"],
+["袋子","dai4zi5","bag"],
+["袋","dai4","bag of"],
+["口袋","kou3dai4","pocket"],
+["烤肉","kao3rou4","barbecue"],
+["烤","kao3","to roast, to bake"],
+["烤箱","kao3xiang1","oven"],
+["冰箱","bing1xiang1","refrigerator"],
+["冰","bing1","ice; iced"],
+["箱","xiang1","box of"],
+["箱子","xiang1zi5","box, trunk"],
+["公園","gong1yuan2","park"],
+["風","feng1","wind"],
+["要不然","yao4bu4ran2","otherwise"],
+["晚安","wan3an1","good night"],
+["片","pian4","slice of, piece of"],
+["香","xiang1","fragrant"],
+["汽水","qi4shui3","soda, fizzy drink"],
+["渴","ke3","thirsty"],
+["麵包","mian4bao1","bread"],
+["麵","mian4","noodles; flour"],
+["罐","guan4","can of, jar of"],
+["罐子","guan4zi5","jar, can"],
+["日記","ri4ji4","diary"],
+["開始","kai1shi3","to start"],
+["包","bao1","to wrap; pack of"],
+["糖","tang2","candy, sugar"],
+["大人","da4ren2","adult"],
+["聲音","sheng1yin1","sound, voice"],
+["打","da3","to hit"],
+["怎麼","zen3me5","how is it that, why"]]},
+{title:"我跑不了那麼遠",words:[
+["了","liao3","(after a verb: able to)"],
+["臉色","lian3se4","complexion, look"],
+["臉","lian3","face"],
+["疼","teng2","to ache, sore"],
+["躺","tang3","to lie down"],
+["著","zhao2","(after a verb: success)"],
+["白天","bai2tian1","daytime"],
+["緊張","jin3zhang1","nervous"],
+["再說","zai4shuo1","besides, what's more"],
+["運動","yun4dong4","exercise, sport; to exercise"],
+["動","dong4","to move"],
+["打球","da3qiu2","to play ball"],
+["球","qiu2","ball"],
+["網球","wang3qiu2","tennis"],
+["網","wang3","net"],
+["網路","wang3lu4","internet"],
+["完","wan2","(after a verb: finish)"],
+["後天","hou4tian1","the day after tomorrow"],
+["空氣","kong1qi4","air"],
+["乾淨","gan1jing4","clean"],
+["乾","gan1","dry"],
+["練習","lian4xi2","to practice; exercise"],
+["慢跑","man4pao3","to jog; jogging"],
+["或是","huo4shi4","or"],
+["籃球","lan2qiu2","basketball"],
+["游泳","you2yong3","to swim; swimming"],
+["游","you2","to swim"],
+["身體","shen1ti3","body; health"],
+["清楚","qing1chu3","clear"],
+["長","zhang3","to grow"],
+["瓶","ping2","bottle of"],
+["瓶子","ping2zi5","bottle"]]},
+{title:"我們好好兒地慶祝慶祝",words:[
+["好好兒地","hao3haor1de5","properly, nicely"],
+["地","de5","(particle: makes an adverb)"],
+["慶祝","qing4zhu4","to celebrate"],
+["祝","zhu4","to wish (someone well)"],
+["生日","sheng1ri4","birthday"],
+["開","kai1","to hold (an event)"],
+["開會","kai1hui4","to have a meeting"],
+["舞會","wu3hui4","dance party"],
+["會","hui4","meeting, party"],
+["茶會","cha2hui4","tea party"],
+["正","zheng4","just (now)"],
+["蛋糕","dan4gao1","cake"],
+["蛋","dan4","egg"],
+["點心","dian3xin1","snack"],
+["甜","tian2","sweet"],
+["鹹","xian2","salty"],
+["包子","bao1zi5","steamed bun"],
+["葡萄","pu2tao2","grape"],
+["西瓜","xi1gua1","watermelon"],
+["橘子","ju2zi5","tangerine, orange"],
+["酸","suan1","sour"],
+["飲料","yin3liao4","beverage"],
+["味道","wei4dao4","taste, smell"],
+["加","jia1","to add"],
+["冰塊","bing1kuai4","ice cube"],
+["前天","qian2tian1","the day before yesterday"],
+["好玩","hao3wan2","fun"],
+["參加","can1jia1","to take part in"],
+["圓","yuan2","round"],
+["眼睛","yan3jing1","eye"],
+["又","you4","moreover; both…and…"],
+["可惜","ke3xi2","what a pity"],
+["蘋果","ping2guo3","apple"],
+["鼻子","bi2zi5","nose"],
+["嘴","zui3","mouth"],
+["李子","li3zi5","plum"],
+["笑","xiao4","to laugh, to smile"],
+["笑話","xiao4hua4","joke"]]},
+{title:"錶讓我給弄丟了",words:[
+["讓","rang4","by (passive); to let"],
+["弄","nong4","to do, make, handle"],
+["丟","diu1","to lose; to throw"],
+["出事","chu1shi4","to have an accident"],
+["摘","zhai1","to take off (glasses, hat…)"],
+["洗手間","xi3shou3jian1","restroom"],
+["哭","ku1","to cry"],
+["書包","shu1bao1","schoolbag"],
+["奇怪","qi2guai4","strange"],
+["怪","guai4","odd, strange"],
+["糊塗","hu2tu2","confused, muddled"],
+["警察","jing3cha2","police officer"],
+["報警","bao4jing3","to call the police"],
+["被","bei4","by (passive)"],
+["偷","tou1","to steal"],
+["小偷","xiao3tou1","thief"],
+["銀行","yin2hang2","bank"],
+["發現","fa1xian4","to discover"],
+["不見了","bu2jian4le5","to be gone, missing"],
+["重要","zhong4yao4","important"],
+["支","zhi1","(measure word: pens, phones)"],
+["手機","shou3ji1","mobile phone"],
+["姓名","xing4ming2","full name"],
+["什麼的","shen2me5de5","and so on"],
+["希望","xi1wang4","to hope; hope"],
+["消息","xiao1xi2","news, information"],
+["亂","luan4","messy"],
+["打破","da3po4","to break"],
+["破","po4","broken, torn"],
+["搶","qiang3","to rob, to grab"],
+["生氣","sheng1qi4","angry"]]},
+{title:"恭喜恭喜",words:[
+["恭喜","gong1xi3","to congratulate"],
+["快樂","kuai4le4","happy"],
+["事情","shi4qing2","matter, thing (to do)"],
+["才","cai2","not until; only"],
+["禮物","li3wu4","gift"],
+["健康","jian4kang1","healthy; health"],
+["萬事如意","wan4shi4ru2yi4","may all go as you wish"],
+["隨便","sui2bian4","as you please; casual"],
+["院子","yuan4zi5","yard, courtyard"],
+["熱鬧","re4nao4","lively, bustling"],
+["工作","gong1zuo4","work, job; to work"],
+["電腦","dian4nao3","computer"],
+["份","fen4","(measure word: jobs, newspapers)"],
+["越來越……","yue4lai2yue4","more and more"],
+["越……越……","yue4yue4","the more…the more…"],
+["通知","tong1zhi1","to notify"],
+["畢業","bi4ye4","to graduate"],
+["研究所","yan2jiu4suo3","graduate school"],
+["研究","yan2jiu4","to research"],
+["聊","liao2","to chat"],
+["隨時","sui2shi2","at any time"],
+["進步","jin4bu4","to make progress"],
+["暑假","shu3jia4","summer vacation"],
+["打工","da3gong1","to work part-time"],
+["寒假","han2jia4","winter vacation"]]}
+];
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const pad=n=>String(n).padStart(2,'0'),now=()=>new Date(Date.now()+288e5).toISOString().slice(0,16).replace('T',' '); // 台灣時間，和試算表一致
+const dateOf=s=>{const [y,m,d]=s.slice(0,10).split('-').map(Number);return `${y==+now().slice(0,4)?'':y+'年'}${m}月${d}日（${'日一二三四五六'[new Date(y,m-1,d).getDay()]}）`};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8),day=s=>String(s).slice(5,16).replace('-','/');
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const hash=new URLSearchParams(location.hash.slice(1)),DEMO=!API_URL;
+let role=hash.has('t')?'t':'s',tk=hash.get('t')||(DEMO||hash.has('s')?'':store.get('cx-teacher','')),key=hash.get('s')||(DEMO?'':store.get('cx-login','')),S=null,tab='write',busy=false;
+let lesson=store.get('cx-lesson',1),draft=[],quiz=null,open=null,work={};
+const draftKey=()=>'cx-draft-'+key;
+
+/* ---------- 拼音 ---------- */
+const syls=p=>p.match(/[a-zü]+[1-5]/g)||[];
+const mark=s=>{const m=/^([a-zü]*)([1-5]?)$/.exec(s);if(!m)return s;let [,a,t]=m;if(!t||t=='5')return a;
+  const i=/a/.test(a)?a.indexOf('a'):/e/.test(a)?a.indexOf('e'):/ou/.test(a)?a.indexOf('o'):a.search(/[iouü](?=[^iouü]*$)/);if(i<0)return a+t;
+  return a.slice(0,i)+(a[i]+['\u0304','\u0301','\u030c','\u0300'][t-1]).normalize('NFC')+a.slice(i+1)};
+const show=p=>syls(p).map(mark).join(' ');
+// 課本以外也通行的讀音，一樣算對
+const ALT={麻煩:'ma2fan5',消息:'xiao1xi5',舒服:'shu1fu5',漂亮:'piao4liang5',聰明:'cong1ming5',葡萄:'pu2tao5',眼睛:'yan3jing5',客氣:'ke4qi5',不客氣:'bu2ke4qi5',告訴:'gao4su5',認識:'ren4shi5',窗戶:'chuang1hu5',糊塗:'hu2tu5',味道:'wei4dao5',事情:'shi4qing5',研究:'yan2jiu1',研究所:'yan2jiu1suo3',沒關係:'mei2guan1xi4',清楚:'qing1chu5',點心:'dian3xin5',故事:'gu4shi5',部分:'bu4fen5',大部分:'da4bu4fen5',熱鬧:'re4nao5',喂:'wei4',可惜:'ke3xi1',涼快:'liang2kuai5',炸雞:'zha4ji1',認得:'ren4de2',記得:'ji4de2',晚安:'wan3an1'};
+const accept=(w,p)=>{const a=[p,ALT[w]].filter(Boolean),o=[];for(const x of a){o.push(x);const y=syls(x).map((s,i)=>w[i]=='不'?'bu4':w[i]=='一'?'yi1':s).join('');o.push(y)}return o};
+const PAIRS=[['zh／z',s=>s.replace(/^zh/,'z')],['ch／c',s=>s.replace(/^ch/,'c')],['sh／s',s=>s.replace(/^sh/,'s')],
+['zh／j',s=>s.replace(/^zh|^ji(?=[aoe])|^j/,'J')],['ch／q',s=>s.replace(/^ch|^qi(?=[aoe])|^q/,'Q')],['sh／x',s=>s.replace(/^sh|^xi(?=[aoe])|^x/,'X')],
+['n／ng',s=>s.replace(/([aei]n)g$/,'$1')],['ü／i',s=>s.replace(/^([jqx])u/,'$1i').replace(/^yu(?=[ae])/,'y').replace(/^yu/,'yi')],['ü／u',s=>s.replace(/ü/,'u')],['r／l',s=>s.replace(/^r/,'l')],['h／f',s=>s.replace(/^hu(?=[ao])|^h/,'f')]];
+const tongyong=s=>{let r=s.replace(/^([zcsr]h?)i$/,'$1ih').replace(/^zh/,'jh').replace(/^([jqx])u/,'$1yu').replace(/ü/,'yu').replace(/^q/,'c').replace(/^x/,'s').replace(/iu$/,'iou').replace(/ui$/,'uei').replace(/^wen$/,'wun').replace(/^weng$/,'wong').replace(/^feng$/,'fong');return r};
+const why=(typed,right)=>{const out=new Set(),A=syls(typed),B=syls(right);B.forEach((b,i)=>{const a=A[i]||'',x=a.replace(/\d/,''),y=b.replace(/\d/,'');
+  if(x!==y){const p=PAIRS.find(([,f])=>f(x)===f(y));out.add(x===tongyong(y)?'通用拼音？':p?p[0]:'拼法')}
+  if(a.slice(-1)!==b.slice(-1))out.add('聲調')});return [...out].join('、')};
+/* ---------- 教材 ---------- */
+let LESSONS=BOOK0,ALL=[],quizable=[],VOL=BOOK0_VOL;
+const cn=s=>String(s??'').normalize('NFKC').trim();
+const volOf=v=>{v=cn(v).replace(/[第冊册\s]/g,'');const m=/^([一二三四五六七八九])?(十)?([一二三四五六七八九])?$/.exec(v),d=c=>c?'一二三四五六七八九'.indexOf(c)+1:0;return v&&m&&(m[2]||v.length==1)?String(m[2]?(d(m[1])||1)*10+d(m[3]):d(v)):v};
+const isB0=(v,n)=>cn(v)==BOOK0_VER&&volOf(n)==BOOK0_VOL,bookName=(v,n)=>`${v} 第 ${n} 冊`;
+const SYL=/^(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(?:iang|iong|uang|uan|uai|ian|iao|ang|eng|ing|ong|üan|üe|ün|ai|ei|ao|ou|an|en|er|ia|ie|iu|in|ua|uo|ui|un|ue|a|o|e|i|u|ü)r?$/;
+// 把 shēngbìng、sheng1 bing4 都整理成 sheng1bing4；看不懂就回傳 null
+function toNum(w,p){
+  p=cn(p).toLowerCase().replace(/u:|v/g,'ü');if(!p)return '';const n=(w.match(/[\u4e00-\u9fff]/g)||[]).length,er=w.includes('兒');
+  const fit=k=>k==n||(er&&k==n-1);
+  if(/\d/.test(p)){let q=p.replace(/[^a-zü0-5]/g,'').replace(/0/g,'5');if(/[a-zü]$/.test(q))q+='5';const a=syls(q);return a.join('')==q&&fit(a.length)?q:null}
+  const L=[];let cut=true;for(const c of p.normalize('NFD')){const t='\u0304\u0301\u030c\u0300'.indexOf(c);if(t>=0){if(L.length)L.at(-1).t=t+1}else if(c=='\u0308'){if(L.length)L.at(-1).c='ü'}else if(/[a-z]/.test(c)){L.push({c,t:0,cut});cut=false}else cut=true}
+  const go=(i,k)=>{if(i==L.length)return k==0?[]:null;if(!k||/[iuü]/.test(L[i].c)||(!L[i].cut&&/[aoe]/.test(L[i].c)))return null;
+    for(let j=Math.min(L.length,i+6);j>i;j--){const g=L.slice(i,j);if(g.slice(1).some(x=>x.cut)||g.filter(x=>x.t).length>1||!SYL.test(g.map(x=>x.c).join('')))continue;const z=go(j,k-1);if(z)return [g.map(x=>x.c).join('')+(g.find(x=>x.t)?.t||5),...z]}return null};
+  return (go(0,n)||(er?go(0,n-1):null))?.join('')??null}
+const lessonsOf=(ver,vol,extra)=>{const a=isB0(ver,vol)?[...BOOK0]:[];for(const l of extra||[]){const n=+l.no;if(n>=1&&n<=60)a[n-1]={title:l.title,words:l.words.map(([w,p,g])=>[w,toNum(w,p)||'',g])}}return Array.from(a,x=>x||{title:'',words:[]})};
+function useBook(b){LESSONS=lessonsOf(b.ver,b.vol,b.lessons);VOL=b.vol;
+ALL=LESSONS.flatMap((l,i)=>l.words.map(([w,p,g])=>({w,p,g,l:i+1})));
+if(!LESSONS[lesson-1]?.words.length)lesson=LESSONS.findIndex(l=>l.words.length)+1;
+quizable=ALL.filter(x=>/^[\u4e00-\u9fff]{1,3}$/.test(x.w)&&syls(x.p).length==x.w.length)}
+const pick=a=>a[Math.floor(Math.random()*a.length)],mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const hard=x=>syls(x.p).some(s=>/^([zcs]h?|[rjqx])|ng\d|ü/.test(s));
+function makeQuiz(L,past){
+  const uniq=new Map();for(const x of quizable)if(x.l<=L&&!uniq.has(x.w))uniq.set(x.w,x);
+  const pool=mix([...uniq.values()]),weak={};past.filter(r=>!r.ok).forEach(r=>r.tag.split('、').forEach(t=>weak[t]=(weak[t]||0)+1));
+  const found=[];
+  for(const [name,f] of [...PAIRS,['聲調',null]]){const by=new Map();
+    for(const x of pool)for(const s of new Set(syls(x.p))){const k=f?f(s.slice(0,-1)):s.slice(0,-1),v=f?k&&s.slice(0,-1):s.slice(-1);if(s.endsWith('5'))continue;if(!by.has(k))by.set(k,[]);by.get(k).push([v,x])}
+    const c=[];for(const g of by.values())for(const [v,x] of g)for(const [u,y] of g)if(v<u&&x.w!==y.w&&![...x.w].some(ch=>y.w.includes(ch)))c.push([x,y]);
+    if(c.length){const near=c.filter(p=>p.some(x=>x.l==L));found.push({name,c:near.length?near:c,k:Math.random()*(1+2*(weak[name]||0))*(name=='聲調'?.6:1)})}}
+  found.sort((a,b)=>b.k-a.k);const q=[],has=w=>q.some(x=>x.w==w);
+  for(const f of found){if(q.length>=4)break;const p=pick(f.c);if(!p.some(x=>has(x.w)))q.push(...p)}
+  const wrong=new Set(past.filter(r=>!r.ok).slice(-20).map(r=>r.word));
+  for(const x of [...pool.filter(x=>wrong.has(x.w)).slice(0,1),...pool.filter(x=>x.l==L&&hard(x)),...pool.filter(x=>x.l==L),...pool]){if(q.length>=6)break;if(!has(x.w))q.push(x)}
+  return q.length==6?[0,2,4,1,3,5].map(i=>q[i]):mix(q)}
+
+/* ---------- 標出改了哪裡 ---------- */
+function diff(a,b){a=[...a];b=[...b];const n=a.length,m=b.length,t=Array.from({length:n+1},()=>new Uint16Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)t[i][j]=a[i]==b[j]?t[i+1][j+1]+1:Math.max(t[i+1][j],t[i][j+1]);
+  let i=0,j=0,o='',d='',s='';const flush=()=>{if(d)o+=`<del>${esc(d)}</del>`;if(s)o+=`<ins>${esc(s)}</ins>`;d=s=''};
+  while(i<n||j<m){if(i<n&&j<m&&a[i]==b[j]){flush();o+=esc(a[i]);i++;j++}else if(j>=m||(i<n&&t[i+1][j]>=t[i][j+1]))d+=a[i++];else s+=b[j++]}flush();return o}
+
+/* ---------- 資料 ---------- */
+let D={students:[{id:'d1',name:'小林',token:'demo1',ver:BOOK0_VER,vol:'2'},{id:'d2',name:'安娜',token:'demo2',ver:'示範教材',vol:'1'}],
+ books:[{ver:'示範教材',vol:'1',lessons:[{no:1,title:'你好（示範）',words:[['你好','nǐhǎo','hello'],['老師','lǎoshī','teacher'],['學生','xuéshēng','student'],['早上','zǎoshàng','morning'],['中文','zhōngwén','Chinese'],['謝謝','xièxie','thanks'],['再見','zàijiàn','goodbye'],['水','shuǐ','water']]}]}],words:[{sid:'d1',w:'居酒屋',m:'いざかや'}],subs:[
+ {id:'a1',sid:'d1',at:'2026-12-26 20:14',status:'已發回',comment:'句子很自然，繼續加油！',items:[{w:'滑雪',src:'第1課',text:'他滑雪得很好。',fix:'他滑雪滑得很好。',note:'「滑雪」是動詞加名詞，後面要說「得」的時候，動詞要再說一次。'},{w:'打算',src:'第1課',text:'我打算明年去北海道。',fix:'我打算明年去北海道。',note:''},{w:'藥',src:'第1課',text:'我每天要喝三顆藥。',fix:'我每天要吃三顆藥。',note:'藥丸說「吃藥」，跟日文不一樣。'}]},
+ {id:'a2',sid:'d1',at:'2026-12-27 09:32',status:'待批改',comment:'',items:[{w:'幫忙',src:'第2課',text:'昨天我幫忙朋友搬家。',fix:'',note:''},{w:'經過',src:'第2課',text:'我每天都經過那家郵局。',fix:'',note:''},{w:'居酒屋',src:'我的單字',text:'下課以後，我們一起去居酒屋吧！',fix:'',note:''}]}],
+ pinyin:[['週末','zhou1mo4','zou1mo4'],['放心','fang4xin1','fan4xin1'],['滑雪','hua2xue3','hua2xue3'],['小心','xiao3xin1','siao3sin1']].map(([word,right,typed])=>({sid:'d1',at:'2026-12-26 20:20',word,right,typed,ok:right==typed,tag:right==typed?'':why(typed,right),id:'p1'})),recs:[]};
+const DA=new Map(); // 示範版的錄音，只放在記憶體
+const same=(a,b)=>cn(a).replace(/\s+/g,'').toLowerCase()==cn(b).replace(/\s+/g,'').toLowerCase();
+async function api(action,p={}){
+  if(!DEMO){const r=await fetch(API_URL,{method:'POST',body:JSON.stringify({action,key:role=='t'?tk:key,...p})});const j=await r.json();if(!j.ok)throw Error(j.error||'連線失敗');return j.data}
+  if(action=='tlogin'){if(p.pw!=='demo1234')throw Error('密碼不對，請再試一次。');return{token:'demo'}}
+  if(action=='login'){const s=D.students.find(x=>same(x.name,p.name));if(s)return{token:s.token};if(!p.create)return{isNew:true};const n={id:uid(),name:cn(p.name),token:uid(),ver:BOOK0_VER,vol:BOOK0_VOL};D.students.push(n);return{token:n.token}}
+  const ms=D.students.find(x=>x.token==key),me=ms?.id,c=x=>JSON.parse(JSON.stringify(x)),mine=a=>a.filter(x=>x.sid==me);
+  if(action=='load')return c({name:ms.name,book:{ver:ms.ver,vol:ms.vol,lessons:D.books.find(b=>b.ver==ms.ver&&b.vol==ms.vol)?.lessons||[]},subs:mine(D.subs),words:mine(D.words),pinyin:mine(D.pinyin),recs:mine(D.recs)});
+  if(action=='submit')D.subs.push({id:p.id,sid:me,at:now(),status:'待批改',comment:'',items:p.items.map(x=>({...x,fix:'',note:''}))});
+  if(action=='rec'){let r=D.recs.find(x=>x.id==p.id);if(!r)D.recs.push(r={id:p.id,sid:me,at:now(),status:'待批改',comment:'',items:[]});const t=D.subs.find(x=>x.id==p.sub).items[p.i];if(!r.items.some(x=>x.seq==p.seq))r.items.push({seq:p.seq,sub:p.sub,i:p.i,w:t.w,text:t.fix||t.text,note:''});DA.set(p.id+'/'+p.seq,{mime:p.mime,b64:p.b64})}
+  if(action=='audio'){const a=DA.get(p.id+'/'+p.seq);if(!a)throw Error('示範版重新打開後，錄音就不在了。');return a}
+  if(action=='returnRec'){const r=D.recs.find(x=>x.id==p.id);r.items.forEach((x,i)=>x.note=p.items[i]?.note||'');r.comment=p.comment;r.status='已發回'}
+  if(action=='addWord')D.words.push({sid:me,w:p.w,m:p.m});
+  if(action=='delWord')D.words=D.words.filter(x=>!(x.sid==me&&x.w==p.w));
+  if(action=='pinyin')D.pinyin.push(...p.rows.map(r=>({...r,sid:me,at:now(),id:p.id})));
+  if(action=='tload')return c(D);
+  if(action=='return'){const s=D.subs.find(x=>x.id==p.id);s.items.forEach((x,i)=>Object.assign(x,p.items[i]));s.comment=p.comment;s.status='已發回'}
+  if(action=='addStudent'){if(D.students.some(x=>same(x.name,p.name)))throw Error('已經有這個名字了，請換一個寫法。');D.students.push({id:uid(),name:p.name,token:uid(),ver:p.ver,vol:p.vol})}
+  if(action=='setBook')Object.assign(D.students.find(x=>x.id==p.id),{ver:p.ver,vol:p.vol});
+  if(action=='addLesson'){let b=D.books.find(x=>x.ver==p.ver&&x.vol==p.vol);if(!b)D.books.push(b={ver:p.ver,vol:p.vol,lessons:[]});b.lessons=[...b.lessons.filter(l=>l.no!=p.no),{no:p.no,title:p.title,words:p.words}].sort((a,b)=>a.no-b.no)}
+  return true}
+const clean=v=>v.toLowerCase().normalize('NFD').replace(/u\u0308/g,'ü').replace(/v/g,'ü').replace(/[^a-zü]/g,'');
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)};
+async function run(f){if(busy)return;busy=true;document.body.style.cursor='progress';try{await f()}catch(e){toast(e instanceof TypeError?'網路連不上，內容還在，請再試一次。':e.message)}finally{busy=false;document.body.style.cursor=''}}
+const load=async()=>{if(role=='s'?!key:!tk){S=null;return}S=await api(role=='s'?'load':'tload');if(role=='s')useBook(S.book)};
+
+/* ---------- 學生 ---------- */
+const lessonBar=(cur,mine)=>`<div class="lessons" role="group" aria-label="選課">${LESSONS.map((l,i)=>l.words.length?`<button data-act="lesson" data-v="${i+1}" aria-pressed="${cur==i+1}">第 ${i+1} 課</button>`:'').join('')}${mine?`<button data-act="lesson" data-v="0" aria-pressed="${cur==0}">我的單字</button>`:''}</div>`;
+const vLogin=()=>`<form class="login gap" data-form="login"><h2>你好！</h2><label for="ln">請寫你的名字</label><input id="ln" maxlength="30" autocomplete="name" autocapitalize="off" spellcheck="false" required><p class="note" id="lerr" role="alert"></p><button class="go">進入</button>${DEMO?'<p class="dim">示範版可以寫「小林」或「安娜」，也可以寫一個新名字。</p>':''}</form>`;
+const vTeach=()=>`<form class="login gap" data-form="tlogin"><h2>老師登入</h2><label for="tp">密碼</label><input id="tp" type="password" maxlength="60" autocomplete="current-password" required><p class="note" id="lerr" role="alert"></p><button class="go">進入</button><button type="button" data-act="role" data-v="s">回到學生登入</button>${DEMO?'<p class="dim">示範版的密碼是 demo1234。</p>':''}</form>`;
+const vNew=n=>`<div class="login gap"><h2>第一次來嗎？</h2><p>你的名字是</p><p style="font:700 30px/1.4 var(--kai);overflow-wrap:anywhere">${esc(n)}</p><p>下次也要寫一樣的名字。</p><button class="go" data-act="join" data-n="${esc(n)}">對，開始</button><button data-act="rename" data-n="${esc(n)}">不對，再寫一次</button></div>`;
+const noBook='老師還沒放這一冊的單字。';
+function vWrite(){
+  const used=new Set(S.subs.flatMap(s=>s.items.map(x=>x.w))),nowSet=new Set(draft.map(x=>x.w)),n=draft.length;
+  const chip=(w,i)=>`<button data-act="word" data-w="${esc(w)}" class="${nowSet.has(w)?'now':used.has(w)?'used':''}">${esc(w)}</button>`;
+  const list=lesson?LESSONS[lesson-1].words.map(x=>x[0]):S.words.map(x=>x.w);
+  const nr=todo().length;return `${nr&&!rs?`<div class="todo"><span>老師改好 ${nr} 句了，先念一念。</span><button class="go" data-act="tab" data-v="rec">錄音</button></div>`:''}<section class="gap"><div><p id="today" style="font:700 19px/1.4 var(--kai);color:var(--gtext)">${dateOf(now())}</p><h2>寫 3–5 個句子</h2></div><div class="sheet">${draft.map((x,i)=>`<button class="sent" data-act="edit" data-i="${i}"><b>${esc(x.w)}</b><span>${esc(x.text)}</span></button>`).join('')}${n<3?Array(3-n).fill('<div class="sent empty"></div>').join(''):''}</div>
+  <button class="go" data-act="submit" ${n<3?'disabled':''}>${n<3?`再寫 ${3-n} 句就可以送出`:`送出 ${n} 句`}</button></section>
+  <section><h3>選一個單字</h3>${lessonBar(lesson,true)}<p class="dim" style="margin-bottom:10px">${lesson?esc(LESSONS[lesson-1].title)+'　✓ 是寫過的字':ALL.length?'把單字本上的字加進來。':noBook}</p>
+  <div class="words">${list.map(chip).join('')}<button data-act="new" style="border-style:dashed">＋我的單字</button></div></section>`}
+/* 造句前先打拼音：pend 記住剛打過、還沒送出的字 */
+let pw=null,pend={};const pendKey=()=>'cx-py-'+key,savePend=()=>store.set(pendKey(),pend);
+const answer=w=>{const l=lesson?LESSONS[lesson-1].words.find(x=>x[0]==w):null;return l?l[1]:ALL.find(x=>x.w==w&&x.p)?.p||''};
+const nSyl=w=>syls(answer(w)).length||(w.match(/[\u4e00-\u9fff]/g)||[]).length;
+const knows=w=>{const h=S.subs.flatMap(s=>s.items).filter(x=>x.w==w&&x.py);return h.length>0&&h.at(-1).pyok!='錯'};
+const pyLine=x=>x.py?`<p>他打的拼音：${x.pyok=='錯'?`<del>${esc(show(x.py))}</del>${x.right?` <strong>${esc(show(x.right))}</strong>`:''}`:`<span class="${x.pyok?'ok':''}">${x.pyok?'✓ ':''}${esc(show(x.py))}</span>`}</p>`:'';
+const myPy=x=>pyLine(x).replace('他打的拼音','拼音');
+function pyDlg(w){const p=answer(w),n=nSyl(w),cs=[...w],same=cs.length==n;pw={w,p,tries:0,f:0,a:Array.from({length:n},()=>({l:'',t:''}))};
+  const mean=(lesson?LESSONS[lesson-1].words.find(x=>x[0]==w)?.[2]:S.words.find(x=>x.w==w)?.m)||'';
+  dlg(`<form class="gap" data-form="py">${same?'':`<div class="cells">${cs.map(c=>`<span class="cell">${esc(c)}</span>`).join('')}</div>`}<p class="dim">${esc(mean)}</p><p>先打這個字的拼音，再寫句子。</p>
+  <div class="syls">${pw.a.map((_,i)=>`<div class="syl">${same?`<span class="cell">${esc(cs[i])}</span>`:''}<span class="pv" id="bv${i}"></span><input id="pb${i}" data-pb="${i}" aria-label="${same?esc(cs[i])+' 的拼音':`第 ${i+1} 個音`}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="en" maxlength="8"></div>`).join('')}</div>
+  <div class="tones" style="margin:4px auto;width:100%" role="group" aria-label="聲調">${[['ˉ','一聲'],['ˊ','二聲'],['ˇ','三聲'],['ˋ','四聲'],['˙','輕聲']].map(([m,t],i)=>`<button type="button" data-act="ptone" data-v="${i+1}">${m}<small>${t}</small></button>`).join('')}</div>
+  <p class="dim" style="text-align:center">ü 請打 v。鍵盤請換成英文。</p><p class="note" id="perr" role="alert" style="text-align:center"></p>
+  <div class="row"><button class="go grow" id="pgo">看對不對</button>${!lesson?`<button type="button" data-act="delword" data-w="${esc(w)}">刪除單字</button>`:''}<button type="button" data-act="close">取消</button></div></form>`);pwDraw();$('#pb0').focus()}
+function pwDraw(){pw.a.forEach((s,i)=>{$('#bv'+i).textContent=s.l?mark(s.l+(s.t||'')):'';$('#pb'+i).classList.toggle('on',i==pw.f)});document.querySelectorAll('#dlg .tones button').forEach(b=>b.setAttribute('aria-pressed',pw.a[pw.f].t==b.dataset.v));$('#pgo').disabled=pw.a.some(s=>!s.l||!s.t)}
+function pyCheck(){if($('#pgo').disabled)return;const {w,p}=pw,t=pw.a.map(s=>s.l+s.t).join(''),ok=!p||accept(w,p).includes(t);pw.tries++;
+  if(pw.tries==1)pend[w]={py:t,pyok:p?ok?'對':'錯':'',right:p,done:false};
+  if(!ok&&pw.tries<2){savePend();$('#perr').textContent=`再看一次。注意：${why(t,p)||'拼法'}`;return}
+  pend[w].done=true;pend[w].now=ok;savePend();wordDlg(w)}
+function wordDlg(w,i){
+  if(i==null&&nSyl(w)&&!pend[w]?.done&&!knows(w))return pyDlg(w);const pd=i==null?pend[w]:null;
+  const e=lesson?LESSONS[lesson-1].words.find(x=>x[0]==w):null,old=i==null?null:draft[i],m=e||ALL.filter(x=>x.w==w&&old&&old.src.endsWith('第'+x.l+'課')).map(x=>[x.w,x.p,x.g])[0],my=S.words.find(x=>x.w==w);
+  const src=old?old.src:lesson?`第${VOL}冊第${lesson}課`:'我的單字';
+  dlg(`<form class="gap" data-form="sent" data-w="${esc(w)}" data-src="${esc(src)}" data-i="${i??''}"><div class="cells">${[...w].map(c=>`<span class="cell">${esc(c)}</span>`).join('')}</div>
+  <p class="dim">${esc(m?m[2]:my?my.m:'')}</p>${pd?.done?`<p>${pd.right?`<span class="${pd.now?'ok':'note'}">${pd.now?'✓ 對了：':'正確的拼音：'}</span><strong style="font-size:22px">${esc(show(pd.right))}</strong>`:`拼音：<strong style="font-size:22px">${esc(show(pd.py))}</strong>`}</p>`:''}<label for="txt">用這個字寫一個句子</label><textarea id="txt" maxlength="200" required>${esc(old?old.text:'')}</textarea>
+  <div class="row"><button class="go grow">${old?'改好了':'加入'}</button>${old?'<button type="button" data-act="drop" data-i="'+i+'">刪掉這句</button>':''}${!old&&src=='我的單字'?`<button type="button" data-act="delword" data-w="${esc(w)}">刪除單字</button>`:''}<button type="button" data-act="close">取消</button></div></form>`);$('#txt').focus()}
+const vPin=()=>{
+  if(!quizable.length)return `<section class="gap"><h2>拼音練習</h2><p>${noBook}</p></section>`;
+  if(!quiz)return `<section class="gap"><h2>拼音練習</h2><p>看字，打出漢語拼音，再選聲調。一次 6 題。</p>${lessonBar(lesson||first())}<p class="dim">題目從第 1 課到第 ${lesson||first()} 課的單字裡出。</p><button class="go" data-act="quiz">開始</button></section>`;
+  if(quiz.done){const ok=quiz.q.filter(x=>x.ok).length;return `<section class="gap"><h2>答對 ${ok} 題，共 ${quiz.q.length} 題</h2><div class="sheet">${quiz.q.map((x,i)=>`<div class="res ${x.ok?'':'bad'}"><b>${esc(x.w)}</b><div>${x.ok?`<span class="ok">✓ ${esc(show(x.typed))}</span>`:`<del>${esc(show(x.typed))}</del><br><strong>${esc(show(x.p))}</strong><br><span class="note">注意：${esc(x.tag)}</span>`}</div>${'speechSynthesis' in window?`<button data-act="say" data-w="${esc(x.w)}">聽</button>`:''}</div>`).join('')}</div>
+   <div class="row">${ok<quiz.q.length?'<button data-act="again" class="grow">再練錯的字</button>':''}<button class="go grow" data-act="quiz">再來 6 題</button></div></section>`}
+  const x=quiz.q[quiz.i],last=quiz.i==quiz.q.length-1;
+  return `<section><p class="dim" style="text-align:center;margin-bottom:14px">第 ${quiz.i+1} 題，共 ${quiz.q.length} 題</p><div class="syls">${[...x.w].map((c,i)=>`<div class="syl"><span class="cell">${c}</span><span class="pv" id="pv${i}"></span><input id="py${i}" data-py="${i}" aria-label="${c} 的拼音" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="en" maxlength="8" value="${esc(x.a[i].l)}"></div>`).join('')}</div>
+  <div class="tones" role="group" aria-label="聲調">${[['ˉ','一聲'],['ˊ','二聲'],['ˇ','三聲'],['ˋ','四聲'],['˙','輕聲']].map(([m,n],i)=>`<button data-act="tone" data-v="${i+1}">${m}<small>${n}</small></button>`).join('')}</div>
+  <p class="dim" style="text-align:center;margin-bottom:16px">ü 請打 v。鍵盤請換成英文。</p><div class="row">${quiz.i?'<button data-act="prev">上一題</button>':''}<button class="go grow" data-act="next" id="next">${last?'送出':'下一題'}</button></div></section>`};
+function pinDraw(){const x=quiz.q[quiz.i];x.a.forEach((s,i)=>{$('#pv'+i).textContent=s.l?mark(s.l+(s.t||'')):'';$('#py'+i).classList.toggle('on',i==quiz.f)});document.querySelectorAll('.tones button').forEach(b=>b.setAttribute('aria-pressed',x.a[quiz.f].t==b.dataset.v));$('#next').disabled=x.a.some(s=>!s.l||!s.t)}
+const first=()=>LESSONS.findIndex(l=>l.words.length)+1;
+const startQuiz=q=>{quiz={i:0,f:0,q:q.map(x=>({w:x.w,p:x.p,a:[...x.w].map(()=>({l:'',t:''}))}))}};
+const items=(s,h)=>s.items.map(x=>`<div class="fix"><div class="row"><b class="grow">${esc(x.w)}</b><span class="dim">${esc(x.src)}</span></div>${s.status=='已發回'?`<p class="s">${diff(x.text,x.fix||x.text)}</p>${(x.fix||x.text)==x.text?'<p class="ok">✓ 句子正確</p>':`<p class="s">${esc(x.fix)}</p>`}${x.note?`<p class="note">${esc(x.note)}</p>`:''}`:`<p class="s">${esc(x.text)}</p>`}${role=='t'?pyLine(x):myPy(x)}</div>`).join('');
+/* ---------- 錄音 ---------- */
+// 只錄老師改好、還沒錄過的句子
+const MAXREC=10,MAXSEC=30;let rs=null,mr=null,off={};
+const todo=()=>{const h=new Set(S.recs.flatMap(r=>r.items.map(x=>x.sub+'#'+x.i)));return S.subs.filter(s=>s.status=='已發回').flatMap(s=>s.items.map((x,i)=>({k:s.id+'#'+i,sub:s.id,i,at:s.at,w:x.w,text:x.fix||x.text}))).filter(x=>!h.has(x.k)).sort((a,b)=>a.at<b.at?-1:a.at>b.at?1:0)};
+const picked=()=>todo().filter(x=>!off[x.k]).slice(0,MAXREC);
+function vRec(){
+  if(rs&&rs.step<rs.q.length){const x=rs.q[rs.step];return `<section class="gap"><p class="dim" style="text-align:center">第 ${rs.step+1} 句，共 ${rs.q.length} 句</p><p class="big">${esc(x.text)}</p>
+   ${x.url&&!mr?`<audio controls src="${x.url}"></audio>`:''}<p class="note" id="rerr" role="alert" style="text-align:center">${esc(rs.err||'')}</p>
+   <button class="mic ${mr?'on':x.url?'':'go'}" data-act="mic">${mr?'停止　<span id="sec">0</span> 秒':x.url?'再錄一次':'開始錄音'}</button>
+   ${DEMO&&rs.err&&!mr?'<button data-act="fake">用示範聲音代替</button>':''}
+   <div class="row">${rs.step?`<button data-act="rprev" ${mr?'disabled':''}>上一句</button>`:''}<button class="grow ${x.url?'go':''}" data-act="rnext" ${mr?'disabled':''}>${x.url?rs.step==rs.q.length-1?'錄完了':'下一句':'跳過這句'}</button></div><button data-act="rquit" ${mr?'disabled':''}>先不錄了</button></section>`}
+  if(rs){const q=rs.q.filter(x=>x.url);return `<section class="gap"><h2>${q.length?`錄好 ${q.length} 句了`:'還沒有錄音'}</h2><p class="dim">送出以前，可以再聽一次。</p><div>${rs.q.map((x,i)=>x.url?`<div class="fix"><p class="s">${esc(x.text)}</p><audio controls src="${x.url}"></audio>${x.sent?'<p class="ok">✓ 送出了</p>':`<button data-act="redo" data-i="${i}">重錄這句</button>`}</div>`:'').join('')}</div>
+   ${q.length?`<button class="go" id="rsend" data-act="rsend">送出 ${q.length} 句</button>`:''}<button data-act="rquit">先不錄了</button></section>`}
+  const a=todo(),p=new Set(picked().map(x=>x.k));if(!a.length)return `<section class="gap"><h2>錄音</h2><p>${S.recs.length?'現在沒有要錄的句子。':'老師改好你的句子以後，就可以在這裡錄音。'}</p><button class="go" data-act="tab" data-v="write">去寫句子</button></section>`;
+  let d='';return `<section><div class="gap"><h2>念老師改好的句子</h2><p>選你想錄的句子。還有 ${a.length} 句沒錄，可以分幾天錄。</p></div>${a.map(x=>{const h=x.at.slice(0,10)!=d?`<h3 class="day">${dateOf(x.at)}</h3>`:'';d=x.at.slice(0,10);return `${h}<label class="pickr"><input type="checkbox" data-rk="${esc(x.k)}" ${p.has(x.k)?'checked':''}><span>${esc(x.text)}</span></label>`}).join('')}
+   <button class="go" data-act="rstart" style="width:100%;margin-top:12px" ${p.size?'':'disabled'}>開始錄 ${p.size} 句</button>${a.length>MAXREC?`<p class="dim" style="margin-top:8px">一次最多 ${MAXREC} 句。</p>`:''}</section>`}
+const setClip=(x,blob)=>{if(x.url)URL.revokeObjectURL(x.url);x.blob=blob;x.url=URL.createObjectURL(blob);x.sent=false};
+async function mic(){
+  if(mr){mr.stop();return}rs.err='';const x=rs.q[rs.step],bad=m=>{rs.err=m;draw()};
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)return bad('這裡不能錄音。請用 Safari 或 Chrome 打開這個網站。');
+  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return bad(e.name=='NotFoundError'?'找不到麥克風。':'沒辦法用麥克風。請按「允許」，或是用 Safari、Chrome 打開這個網站。')}
+  const T=['audio/mp4;codecs=mp4a.40.2','audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'].find(t=>MediaRecorder.isTypeSupported(t)),ch=[];let m;
+  try{m=new MediaRecorder(st,{...(T?{mimeType:T}:{}),audioBitsPerSecond:48000})}catch{st.getTracks().forEach(t=>t.stop());return bad('這裡不能錄音。請用 Safari 或 Chrome 打開這個網站。')}
+  const t0=Date.now(),iv=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);if($('#sec'))$('#sec').textContent=s;if(s>=MAXSEC&&m.state=='recording')m.stop()},250);
+  m.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
+  m.onstop=()=>{clearInterval(iv);st.getTracks().forEach(t=>t.stop());mr=null;if(!rs)return;const b=new Blob(ch,{type:(m.mimeType||T||'audio/mp4').split(';')[0]});if(b.size<200||Date.now()-t0<500)rs.err='太短了，請再錄一次。';else setClip(x,b);if(tab=='rec')draw()};
+  mr=m;m.start();draw()}
+function fakeClip(){const r=8000,n=r,b=new DataView(new ArrayBuffer(44+n)),s=(o,t)=>[...t].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt()));s(0,'RIFF');b.setUint32(4,36+n,true);s(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,r,true);b.setUint32(28,r,true);b.setUint16(32,1,true);b.setUint16(34,8,true);s(36,'data');b.setUint32(40,n,true);for(let i=0;i<n;i++)b.setUint8(44+i,128+40*Math.sin(i/r*2*Math.PI*440)*(1-i/n));return new Blob([b],{type:'audio/wav'})}
+const b64=b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result.split(',')[1]);f.onerror=no;f.readAsDataURL(b)});
+const clips=new Map(); // 聽過的錄音留在記憶體，不重複下載
+async function loadClips(r){for(const x of r.items){const k=r.id+'/'+x.seq,el=()=>document.querySelector(`[data-clip="${CSS.escape(k)}"]`);if(!el())return;
+  try{if(!clips.has(k)){const a=await api('audio',{id:r.id,seq:x.seq}),u=Uint8Array.from(atob(a.b64),c=>c.charCodeAt(0));clips.set(k,URL.createObjectURL(new Blob([u],{type:a.mime})))}
+   const e=el();if(e)e.innerHTML=`<audio controls src="${clips.get(k)}"></audio>`}catch(e){const n=el();if(n)n.innerHTML=`<p class="note">${esc(e instanceof TypeError?'錄音載入失敗，請回到列表再打開。':e.message)}</p>`}}}
+const clip=(r,x)=>`<div data-clip="${esc(r.id+'/'+x.seq)}"><p class="dim">錄音載入中…</p></div>`;
+const recOf=()=>open?.startsWith('r:')?S.recs.find(x=>'r:'+x.id==open):null;
+const recCard=(r,l,s)=>`<button class="card" data-act="openr" data-id="${esc(r.id)}"><span class="top"><span>${esc(l)}</span><span>${s}</span></span><span style="font-size:16px">錄音：${r.items.length} 句</span></button>`;
+const recView=(r,h)=>`<section class="gap"><button data-act="list" style="justify-self:start">回到列表</button><h2>${esc(h)}</h2>${r.status!='已發回'?'<p class="dim">老師還沒聽。</p>':''}${r.comment?`<p class="note">老師：${esc(r.comment)}</p>`:''}<div>${r.items.map(x=>`<div class="fix"><p class="s">${esc(x.text)}</p>${clip(r,x)}${x.note?`<p class="note">${esc(x.note)}</p>`:''}</div>`).join('')}</div></section>`;
+const seen=()=>store.get('cx-seen-'+key,[]),fresh=()=>[...S.subs,...S.recs].filter(s=>s.status=='已發回'&&!seen().includes(s.id));
+const listBtn=(s,l,r)=>`<button class="item" data-act="open" data-id="${esc(s.id)}"><span><b>${esc(l)}</b><br><span class="dim">${esc(s.items.map(x=>x.w).join('、'))}</span></span><span>${r}</span></button>`;
+let desc=store.get('cx-sort','new')!='old',lim=40,tf='';
+const sortBtn=()=>`<button data-act="sort" aria-label="改變日期順序，現在是${desc?'新到舊':'舊到新'}">${desc?'新 → 舊':'舊 → 新'}</button>`;
+const quizzes=()=>{const m=new Map();for(const r of S.pinyin){const k=r.id||r.at;if(!m.has(k))m.set(k,{id:k,at:r.at,rows:[]});m.get(k).rows.push(r)}return [...m.values()]};
+const subCard=(s,l,r)=>`<button class="card" data-act="open" data-id="${esc(s.id)}"><span class="top"><span>${esc(l)}</span><span>${r}</span></span>${s.items.map(x=>`<span class="ln"><b>${esc(x.w)}</b><span>${esc(s.status=='已發回'&&x.fix||x.text)}</span></span>`).join('')}</button>`;
+const pinCard=q=>`<button class="card" data-act="openp" data-id="${esc(q.id)}"><span class="top" style="margin:0"><span>${esc(q.at.slice(11,16))}</span><span style="color:var(--ink);font-size:16px">拼音：${q.rows.length} 題對 ${q.rows.filter(x=>x.ok).length} 題</span></span></button>`;
+// 依日期分組；同一天的放在同一個日期下面
+function byDay(list,card){const a=list.map((x,i)=>[x,i]).sort(([x,i],[y,j])=>(x.at<y.at?-1:x.at>y.at?1:i-j)*(desc?-1:1)).map(x=>x[0]);let d='';
+  return a.slice(0,lim).map(x=>{const k=x.at.slice(0,10),h=k!=d?`<h3 class="day">${dateOf(k)}</h3>`:'';d=k;return h+card(x)}).join('')+(a.length>lim?'<button data-act="more" style="width:100%">看更多</button>':'')}
+const pinList=rows=>`<div class="sheet">${rows.map(x=>`<div class="res ${x.ok?'':'bad'}"><b>${esc(x.word)}</b><div>${x.ok?`<span class="ok">✓ ${esc(show(x.typed))}</span>`:`<del>${esc(show(x.typed))}</del><br><strong>${esc(show(x.right))}</strong><br><span class="note">注意：${esc(x.tag)}</span>`}</div></div>`).join('')}</div>`;
+function vBack(){const pq=open&&quizzes().find(x=>'p:'+x.id==open);
+  if(pq)return `<section class="gap"><button data-act="list" style="justify-self:start">回到列表</button><h2>${esc(dateOf(pq.at))}的拼音</h2><p>${pq.rows.length} 題對 ${pq.rows.filter(x=>x.ok).length} 題</p>${pinList(pq.rows)}</section>`;
+  const rr=recOf();if(rr)return recView(rr,dateOf(rr.at)+'的錄音');
+  const s=open&&S.subs.find(x=>x.id==open);
+  if(s)return `<section class="gap"><button data-act="list" style="justify-self:start">回到列表</button><h2>${esc(dateOf(s.at))}的作業</h2>${s.status!='已發回'?'<p class="dim">老師還沒改。</p>':''}${s.comment?`<p class="note">老師：${esc(s.comment)}</p>`:''}<div>${items(s)}</div></section>`;
+  const f=new Set(fresh().map(x=>x.id));const all=[...S.subs,...quizzes(),...S.recs],st=x=>f.has(x.id)?'<span class="badge">新</span>':x.status=='已發回'?(x.items[0]?.seq!=null?'已聽':'已改'):(x.items[0]?.seq!=null?'等老師聽':'等老師改');return `<section><div class="head"><h2>我的練習</h2>${all.length?sortBtn():''}</div>${byDay(all,x=>x.rows?pinCard(x):x.items[0]?.seq!=null?recCard(x,x.at.slice(11,16),st(x)):subCard(x,x.at.slice(11,16),st(x)))||'<p>還沒有練習。先去寫三個句子吧。</p>'}</section>`}
+
+/* ---------- 老師 ---------- */
+const nameOf=id=>S.students.find(x=>x.id==id)?.name||'';
+function tRec(r){if(r.status!='待批改')return recView(r,nameOf(r.sid)+'，'+day(r.at)+' 錄音');
+  const w=work[open]??=store.get('cx-work-'+open,null)||{comment:'',items:[]};r.items.forEach((_,i)=>w.items[i]??={note:''});
+  return `<section class="gap"><button data-act="list" style="justify-self:start">回到列表</button><h2>${esc(nameOf(r.sid))}，${esc(day(r.at))} 錄音</h2><div>${r.items.map((x,i)=>`<div class="fix"><p class="s">${esc(x.text)}</p>${clip(r,x)}<label class="dim" for="nt${i}">發音說明（可以不寫）</label><textarea id="nt${i}" data-nt="${i}" style="min-height:60px;font-size:17px">${esc(w.items[i].note)}</textarea></div>`).join('')}</div>
+   <label for="cm">給學生的話（可以不寫）</label><input id="cm" value="${esc(w.comment)}"><button class="go" data-act="returnr">發回給學生</button></section>`}
+function tInbox(){const rr=recOf();if(rr)return tRec(rr);const isR=x=>x.items[0]?.seq!=null,All=[...S.subs,...S.recs],s=open&&S.subs.find(x=>x.id==open);
+  if(s&&s.status=='待批改'){const w=work[s.id]??=store.get('cx-work-'+s.id,null)||{comment:'',items:s.items.map(x=>({fix:x.text,note:''}))};
+   return `<section class="gap"><button data-act="list" style="justify-self:start">回到列表</button><h2>${esc(nameOf(s.sid))}，${esc(day(s.at))}</h2><div>${s.items.map((x,i)=>`<div class="fix"><div class="row"><b class="grow">${esc(x.w)}</b><span class="dim">${esc(x.src)}</span></div>${pyLine(x)}<p class="s" id="df${i}">${diff(x.text,w.items[i].fix)}</p><label class="dim" for="fx${i}">直接修改句子</label><textarea id="fx${i}" data-fx="${i}" style="min-height:76px">${esc(w.items[i].fix)}</textarea><label class="dim" for="nt${i}">說明（可以不寫）</label><textarea id="nt${i}" data-nt="${i}" style="min-height:60px;font-size:17px">${esc(w.items[i].note)}</textarea></div>`).join('')}</div>
+   <label for="cm">給學生的話（可以不寫）</label><input id="cm" value="${esc(w.comment)}"><button class="go" data-act="return">發回給學生</button><p class="dim">沒有修改的句子，學生會看到「句子正確」。</p></section>`}
+  if(s)return `<section class="gap"><button data-act="list" style="justify-self:start">回到列表</button><h2>${esc(nameOf(s.sid))}，${esc(day(s.at))}</h2>${s.comment?`<p class="note">${esc(s.comment)}</p>`:''}<div>${items(s)}</div></section>`;
+  const a=All.filter(x=>x.status=='待批改').sort((x,y)=>x.at<y.at?-1:x.at>y.at?1:0),b0=All.filter(x=>x.status!='待批改'),who=S.students.filter(s=>b0.some(x=>x.sid==s.id));if(!who.some(s=>s.id==tf))tf='';const b=b0.filter(x=>!tf||x.sid==tf);
+  return `<section><h2 style="margin-bottom:14px">${a.length?`${a.length} 份等你批改`:'都改完了'}</h2>${a.map(s=>isR(s)?recCard(s,nameOf(s.sid)+'，'+day(s.at),''):listBtn(s,nameOf(s.sid)+'，'+day(s.at),s.items.length+' 句')).join('')}</section>${b0.length?`<section><div class="head"><h2>已經發回</h2>${sortBtn()}</div>${who.length>1?`<label class="dim" for="fs">看哪位學生</label><select id="fs"><option value="">全部學生</option>${who.map(s=>`<option value="${esc(s.id)}" ${s.id==tf?'selected':''}>${esc(s.name)}</option>`).join('')}</select>`:''}${byDay(b,s=>isR(s)?recCard(s,nameOf(s.sid),esc(s.at.slice(11,16))):subCard(s,nameOf(s.sid),esc(s.at.slice(11,16))))}</section>`:''}`}
+const allBooks=()=>{const m=new Map(),k=(v,n)=>JSON.stringify([v,n]);m.set(k(BOOK0_VER,BOOK0_VOL),{ver:BOOK0_VER,vol:BOOK0_VOL,lessons:[]});for(const b of S.books){const n=isB0(b.ver,b.vol)?k(BOOK0_VER,BOOK0_VOL):k(b.ver,b.vol);m.set(n,{...JSON.parse(n).reduce((o,x,i)=>({...o,[i?'vol':'ver']:x}),{}),lessons:b.lessons})}return [...m].map(([id,b])=>({id,...b,full:lessonsOf(b.ver,b.vol,b.lessons)}))};
+const bookOpts=(ver,vol)=>{const B=allBooks(),cur=JSON.stringify([ver,vol]);return B.map(b=>`<option value="${esc(b.id)}" ${b.id==cur?'selected':''}>${esc(bookName(b.ver,b.vol))}</option>`).join('')+(B.some(b=>b.id==cur)?'':`<option value="${esc(cur)}" selected>${esc(bookName(ver,vol))}（還沒有單字）</option>`)};
+const parseWords=t=>{const ok=[],bad=[];t.split('\n').forEach(l=>{if(!l.trim())return;const a=l.split(/\t/.test(l)?'\t':/[|｜]/.test(l)?/[|｜]/:/[,，]/).map(x=>x.trim()),w=a[0],p=toNum(w,a[1]||'');if(!w||w.length>20||p===null)bad.push(l.trim());else ok.push([w,p,a.slice(2).filter(Boolean).join(', ')])});return{ok,bad}};
+let form={ver:'',vol:'',no:'',title:'',words:''},ferr='';
+function tBooks(){return `<section class="gap"><h2>教材</h2><div class="sheet">${allBooks().map(b=>{const n=b.full.filter(l=>l.words.length),who=S.students.filter(s=>JSON.stringify([s.ver,s.vol])==b.id).map(s=>s.name);return `<div style="padding:12px 14px;border-bottom:1px solid var(--line)"><b>${esc(bookName(b.ver,b.vol))}</b><br><span class="dim">${n.length} 課，${n.reduce((a,l)=>a+l.words.length,0)} 個單字。${who.length?'使用中：'+esc(who.join('、')):'還沒有學生使用'}</span></div>`}).join('')}</div></section>
+ <section><form class="gap" data-form="lesson"><h3>放進一課單字</h3><p class="dim">填一樣的版本、冊、課，會換掉那一課原來的單字。</p>
+ <label for="bv">教材版本</label><input id="bv" data-lf="ver" list="vers" maxlength="40" required placeholder="例如：當代中文課程" value="${esc(form.ver)}"><datalist id="vers">${[...new Set(allBooks().map(b=>b.ver))].map(v=>`<option value="${esc(v)}">`).join('')}</datalist>
+ <div class="row"><div class="grow"><label for="bn">第幾冊</label><input id="bn" data-lf="vol" maxlength="10" required value="${esc(form.vol)}"></div><div class="grow"><label for="bl">第幾課</label><input id="bl" data-lf="no" type="number" min="1" max="60" required value="${esc(form.no)}"></div></div>
+ <label for="bt">課名（可以不寫）</label><input id="bt" data-lf="title" maxlength="60" value="${esc(form.title)}">
+ <label for="bw">單字，一行一個：單字、拼音、意思</label><textarea id="bw" data-lf="words" rows="7" required style="font:16px/1.7 inherit" placeholder="學校,xuéxiào,school&#10;老師,lao3shi1,teacher">${esc(form.words)}</textarea><p class="dim">可以從試算表選三欄直接貼上。拼音寫 xuéxiào 或 xue2xiao4 都可以；沒寫拼音的字只用來造句。</p>
+ <p class="note" id="ferr" role="alert">${esc(ferr)}</p><button class="go">存這一課</button></form></section>`}
+const linkOf=s=>location.href.split('#')[0]+'#s='+s.token;
+function tStud(){return `${S.students.map(s=>{const r=S.pinyin.filter(x=>x.sid==s.id),bad=r.filter(x=>!x.ok),c={};bad.forEach(x=>x.tag.split('、').forEach(t=>c[t]=(c[t]||0)+1));const top=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,6),max=top[0]?.[1]||1,my=S.words.filter(x=>x.sid==s.id);
+  return `<section class="gap"><div class="row"><h2 class="grow">${esc(s.name)}</h2><button data-act="copy" data-v="${esc(linkOf(s))}">複製專屬連結</button></div><label class="dim" for="bk${esc(s.id)}">使用的教材</label><select id="bk${esc(s.id)}" data-book="${esc(s.id)}">${bookOpts(s.ver,s.vol)}</select><p class="dim">交了 ${S.subs.filter(x=>x.sid==s.id).length} 份作業，拼音做了 ${r.length} 題，對了 ${r.length-bad.length} 題。</p>
+  ${top.length?`<h3>常混淆的地方</h3><div>${top.map(([t,n])=>`<div class="bar"><span>${esc(t)}</span><i style="width:${n/max*100}%"></i><span>${n}</span></div>`).join('')}</div><h3>最近拼錯的字</h3><div class="sheet">${bad.slice(-12).reverse().map(x=>`<div class="res"><b>${esc(x.word)}</b><div>他打 <del>${esc(x.typed)}</del>，應該是 ${esc(show(x.right))}</div><span class="note">${esc(x.tag)}</span></div>`).join('')}</div>`:''}
+  ${my.length?`<h3>他的單字本</h3><p style="font:400 20px/1.8 var(--kai)">${my.map(x=>esc(x.w)).join('、')}</p>`:''}</section>`}).join('')}
+  <section><form class="gap" data-form="student"><h3><label for="sn">新增學生</label></h3><p class="dim">學生也可以自己寫名字加入，會先用《${BOOK0_VER}》第 ${BOOK0_VOL} 冊。</p><input id="sn" maxlength="30" placeholder="學生的名字，他登入時要寫一樣的" required><label for="sb">使用的教材</label><select id="sb">${bookOpts(BOOK0_VER,BOOK0_VOL)}</select><button class="go">新增</button></form></section>`}
+
+/* ---------- 畫面 ---------- */
+const dlg=h=>{$('#dlg').innerHTML=h;if(!$('#dlg').open)$('#dlg').showModal()},shut=()=>$('#dlg').close();
+function draw(top){
+  document.querySelectorAll('#demo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==role));$('#out').hidden=!(role=='s'?key:tk);$('#tin').hidden=DEMO||role!='s'||!!key;
+  if(role=='s'?!key:!tk){$('#who').textContent='';$('#nav').innerHTML='';$('#nav').hidden=true;$('#app').innerHTML=role=='s'?vLogin():vTeach();return}$('#nav').hidden=false;
+  const tabs=role=='s'?[['write','造句'],['pin','拼音'],['rec','錄音',todo().length],['back','批改',fresh().length]]:[['inbox','批改',[...S.subs,...S.recs].filter(x=>x.status=='待批改').length],['stud','學生'],['books','教材']];
+  if(!tabs.some(t=>t[0]==tab))tab=tabs[0][0];
+  $('#who').textContent=role=='s'?S.name:'老師';$('#nav').innerHTML=tabs.map(([k,n,c])=>`<button data-act="tab" data-v="${k}" ${k==tab?'aria-current="page"':''}>${n}${c?`<span class="badge">${c}</span>`:''}</button>`).join('');
+  const bar=$('.lessons')?.scrollLeft;$('#app').innerHTML={write:vWrite,pin:vPin,rec:vRec,back:vBack,inbox:tInbox,stud:tStud,books:tBooks}[tab]();
+  const lb=$('.lessons');if(lb){if(bar!=null&&!top)lb.scrollLeft=bar;else{const b=lb.querySelector('[aria-pressed=true]');if(b)lb.scrollLeft=b.offsetLeft-lb.offsetLeft-16}}
+  if(tab=='pin'&&quiz&&!quiz.done){pinDraw();$('#py'+quiz.f).focus({preventScroll:true})}
+  const rr=recOf();if(rr&&(tab=='back'||tab=='inbox'))loadClips(rr);if(top)scrollTo(0,0)}
+const saveDraft=()=>store.set(draftKey(),draft);
+const grade=()=>run(async()=>{const q=quiz;const rows=q.q.map(x=>{x.typed=x.a.map(s=>s.l+s.t).join('');x.ok=accept(x.w,x.p).includes(x.typed);x.tag=x.ok?'':why(x.typed,x.p);return{word:x.w,right:x.p,typed:x.typed,ok:x.ok,tag:x.tag}});q.id??=uid();await api('pinyin',{id:q.id,rows});q.done=true;S.pinyin.push(...rows.map(r=>({...r,id:q.id,at:now()})));draw(1)});
+const enter=async()=>{draft=store.get(draftKey(),[]);pend=store.get(pendKey(),{});rs=null;quiz=null;open=null;tab='write';await load();draw(1)};
+const act={
+ join:b=>run(async()=>{key=(await api('login',{name:b.n,create:true})).token;if(!DEMO)store.set('cx-login',key);await enter()}),
+ rename:b=>{draw(1);$('#ln').value=b.n;$('#ln').focus()},
+ ptone:b=>{pw.a[pw.f].t=b.v;if(pw.a[pw.f].l&&pw.f<pw.a.length-1&&!pw.a[pw.f+1].l){pw.f++;$('#pb'+pw.f).focus()}pwDraw()},
+ rstart:()=>{rs={id:uid(),step:0,q:picked().map(x=>({...x})),err:''};draw(1)},mic:()=>mic(),fake:()=>{setClip(rs.q[rs.step],fakeClip());rs.err='';draw()},
+ rprev:()=>{rs.step=Math.max(0,rs.step-1);rs.err='';draw(1)},rnext:()=>{rs.err='';if(rs.back){rs.back=false;rs.step=rs.q.length}else rs.step++;draw(1)},redo:b=>{rs.step=+b.i;rs.back=true;draw(1)},
+ rquit:()=>{const q=()=>{rs?.q.forEach(x=>x.url&&URL.revokeObjectURL(x.url));rs=null;run(async()=>{await load();draw(1)})};if(rs.q.some(x=>x.url&&!x.sent))dlg('<div class="gap"><h2>不送出嗎？</h2><p>剛才的錄音會不見。</p><div class="row"><button class="grow" data-act="rdrop">不送出</button><button class="go grow" data-act="close">回去</button></div></div>');else q()},
+ rdrop:()=>{shut();rs.q.forEach(x=>x.sent=true);act.rquit()},
+ rsend:()=>run(async()=>{const q=rs.q.map((x,i)=>[x,i+1]).filter(([x])=>x.url);$('#rsend').disabled=true;try{for(const [x,n] of q){if(x.sent)continue;$('#rsend').textContent=`正在送出 ${q.filter(([y])=>y.sent).length+1} / ${q.length}`;await api('rec',{id:rs.id,seq:n,sub:x.sub,i:x.i,mime:x.blob.type,b64:await b64(x.blob)});x.sent=true}}catch(e){draw();throw e}
+  q.forEach(([x])=>URL.revokeObjectURL(x.url));rs=null;off={};await load();draw(1);toast('錄音送出了！現在寫今天的新句子吧。')}),
+ openr:b=>{open='r:'+b.id;const r=recOf();if(role=='s'&&r.status=='已發回')store.set('cx-seen-'+key,[...new Set([...seen(),r.id])]);draw(1)},
+ returnr:()=>run(async()=>{const w=work[open],id=open.slice(2);await api('returnRec',{id,comment:w.comment,items:w.items});store.set('cx-work-'+open,null);delete work[open];open=null;await load();draw(1);toast('發回了。')}),
+ logout:()=>{if(busy)return;if(mr)return toast('請先按「停止」。');if(role=='s'&&rs?.q.some(x=>x.url&&!x.sent))return toast('錄音還沒送出。');rs=null;if(role=='t'){tk='';if(!DEMO)store.set('cx-teacher','');role='s';work={};form={ver:'',vol:'',no:'',title:'',words:''};open=null;if(location.hash)history.replaceState(null,'',location.pathname+location.search);return act.role({v:'s'})}key='';if(!DEMO)store.set('cx-login','');if(location.hash)history.replaceState(null,'',location.pathname+location.search);S=null;draft=[];quiz=null;draw(1)},
+ role:b=>run(async()=>{role=b.v;open=null;tab='';await load();draw(1)}),tab:b=>{if(mr)return toast('請先按「停止」。');tab=b.v;open=null;lim=40;if(quiz?.done)quiz=null;run(async()=>{if(!DEMO&&tab!='write'&&tab!='pin'&&!(tab=='rec'&&rs))await load();draw(1)})},
+ lesson:b=>{lesson=+b.v;store.set('cx-lesson',lesson);draw()},word:b=>{const i=draft.findIndex(x=>x.w==b.w);if(i>=0)return wordDlg(b.w,i);if(draft.length>=5)return toast('一次最多 5 句，先送出吧。');wordDlg(b.w)},
+ edit:b=>wordDlg(draft[b.i].w,+b.i),drop:b=>{draft.splice(+b.i,1);saveDraft();shut();draw()},close:shut,
+ new:()=>{dlg(`<form class="gap" data-form="word"><h2>我的單字</h2><label for="nw">單字</label><input id="nw" maxlength="12" required style="font:400 24px var(--kai)"><label for="nm">意思（可以不寫）</label><input id="nm" maxlength="60"><div class="row"><button class="go grow">加入</button><button type="button" data-act="close">取消</button></div></form>`);$('#nw').focus()},
+ delword:b=>run(async()=>{await api('delWord',{w:b.w});S.words=S.words.filter(x=>x.w!=b.w);shut();draw()}),
+ submit:()=>run(async()=>{const id=store.get(draftKey()+'-id',null)||uid();store.set(draftKey()+'-id',id);await api('submit',{id,items:draft});draft.forEach(x=>delete pend[x.w]);savePend();draft=[];saveDraft();store.set(draftKey()+'-id',null);await load();draw(1);toast('送出了！老師改好以後，會在「批改」看到。')}),
+ quiz:()=>{startQuiz(makeQuiz(lesson||first(),S.pinyin));draw(1)},again:()=>{startQuiz(quiz.q.filter(x=>!x.ok));draw(1)},
+ tone:b=>{const x=quiz.q[quiz.i];x.a[quiz.f].t=b.v;if(x.a[quiz.f].l&&quiz.f<x.a.length-1&&!x.a[quiz.f+1].l){quiz.f++;$('#py'+quiz.f).focus()}pinDraw()},
+ prev:()=>{quiz.i--;quiz.f=0;draw()},next:()=>{if(quiz.i<quiz.q.length-1){quiz.i++;quiz.f=0;draw()}else grade()},
+ say:b=>{const u=new SpeechSynthesisUtterance(b.w);u.lang='zh-TW';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)},
+ open:b=>{open=b.id;const s=S.subs.find(x=>x.id==open);if(role=='s'&&s.status=='已發回')store.set('cx-seen-'+key,[...new Set([...seen(),open])]);draw(1)},openp:b=>{open='p:'+b.id;draw(1)},sort:()=>{desc=!desc;store.set('cx-sort',desc?'new':'old');lim=40;draw();$('[data-act=sort]')?.focus({preventScroll:true})},more:()=>{lim+=40;draw()},list:()=>{open=null;draw(1)},
+ return:()=>run(async()=>{const w=work[open];await api('return',{id:open,comment:w.comment,items:w.items});store.set('cx-work-'+open,null);delete work[open];open=null;await load();draw(1);toast('發回了。')}),
+ copy:async b=>{try{await navigator.clipboard.writeText(b.v);toast('連結複製好了，可以傳給學生。')}catch{dlg(`<div class="gap"><p>長按複製這個連結：</p><p style="overflow-wrap:anywhere">${esc(b.v)}</p><button data-act="close">關閉</button></div>`)}}};
+document.addEventListener('pointerdown',e=>{if(e.target.closest('.tones'))e.preventDefault()});document.addEventListener('mousedown',e=>{if(e.target.closest('.tones'))e.preventDefault()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!busy)act[b.dataset.act](b.dataset)});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.dataset.form;
+ if(k=='py')pyCheck();
+ if(k=='sent'){const t=$('#txt').value.trim().replace(/\s*\n\s*/g,'');if(!t)return;const old=f.dataset.i===''?null:draft[+f.dataset.i],P=pend[f.dataset.w],o=old?{...old,text:t}:{w:f.dataset.w,src:f.dataset.src,text:t,...(P?.done?{py:P.py,pyok:P.pyok,right:P.right}:{})};old?draft[+f.dataset.i]=o:draft.push(o);saveDraft();shut();draw()}
+ if(k=='word'){const w=$('#nw').value.trim(),m=$('#nm').value.trim();if(!w)return;if(S.words.some(x=>x.w==w))return toast('這個單字已經有了。');run(async()=>{await api('addWord',{w,m});S.words.push({w,m});lesson=0;shut();draw();if(draft.length<5)wordDlg(w)})}
+ if(k=='tlogin'){const pw=$('#tp').value;run(async()=>{$('#lerr').textContent='';try{tk=(await api('tlogin',{pw})).token;if(!DEMO)store.set('cx-teacher',tk)}catch(x){if(x instanceof TypeError)throw x;$('#lerr').textContent=x.message;$('#tp').value='';return}open=null;tab='inbox';await load();draw(1)})}
+ if(k=='login'){const name=$('#ln').value.trim();if(name)run(async()=>{$('#lerr').textContent='';try{const r=await api('login',{name});if(r.isNew){$('#app').innerHTML=vNew(name);return}key=r.token;if(!DEMO)store.set('cx-login',key)}catch(x){if(x instanceof TypeError)throw x;$('#lerr').textContent=x.message;return}await enter()})}
+ if(k=='student'){const name=$('#sn').value.trim(),[ver,vol]=JSON.parse($('#sb').value);if(name)run(async()=>{await api('addStudent',{name,ver,vol});await load();draw();toast('新增好了，請他用這個名字登入。')})}
+ if(k=='lesson'){const p=parseWords(form.words),ver=cn(form.ver),vol=volOf(form.vol),no=+form.no;ferr=p.bad.length?'這幾行看不懂，請檢查拼音和字數：'+p.bad.slice(0,5).join('；'):!p.ok.length?'請寫單字。':p.ok.length>200?'一課最多 200 個單字。':'';$('#ferr').textContent=ferr;if(ferr||!ver||!vol)return;
+  run(async()=>{await api('addLesson',{ver,vol,no,title:cn(form.title),words:p.ok});form={ver,vol,no:Math.min(no+1,60),title:'',words:''};await load();draw(1);toast(`存好了：第 ${vol} 冊第 ${no} 課，${p.ok.length} 個單字。`)})}});
+addEventListener('beforeunload',e=>{if(mr||rs?.q.some(x=>x.url&&!x.sent))e.preventDefault()});
+document.addEventListener('change',e=>{const rk=e.target.dataset.rk;if(rk){const on=e.target.checked,full=on&&picked().length>=MAXREC;todo().forEach(x=>{if(!picked().some(y=>y.k==x.k))off[x.k]=true});if(full)toast(`一次最多 ${MAXREC} 句。`);else off[rk]=!on;const y=scrollY;draw();scrollTo(0,y);return}if(e.target.id=='fs'){tf=e.target.value;lim=40;draw();return}const id=e.target.dataset.book;if(!id)return;const [ver,vol]=JSON.parse(e.target.value),old=S.students.find(x=>x.id==id);if(busy){draw();return}run(async()=>{try{await api('setBook',{id,ver,vol})}catch(x){draw();throw x}old.ver=ver;old.vol=vol;draw();toast(`${old.name} 改用 ${bookName(ver,vol)}。`)})});
+document.addEventListener('focusin',e=>{if(e.target.dataset.pb!=null&&pw){pw.f=+e.target.dataset.pb;pwDraw()}if(e.target.dataset.py!=null&&quiz&&!quiz.done){quiz.f=+e.target.dataset.py;pinDraw()}});
+document.addEventListener('keydown',e=>{if(e.target.dataset?.pb!=null&&!e.isComposing&&/^[1-5]$/.test(e.key)){e.preventDefault();act.ptone({v:e.key});return}if(e.target.dataset.py==null||e.isComposing)return;if(/^[1-5]$/.test(e.key)){e.preventDefault();act.tone({v:e.key})}else if(e.key=='Enter'&&!$('#next').disabled){e.preventDefault();act.next()}});
+document.addEventListener('input',e=>{const d=e.target.dataset,v=e.target.value;if(d.lf)form[d.lf]=v;
+ if(d.pb!=null){if(e.isComposing)return;const x=pw.a[+d.pb],t=/[1-5]/.exec(v);x.l=clean(v);if(e.target.value!==x.l)e.target.value=x.l;if(t)act.ptone({v:t[0]});pwDraw()}
+ if(d.py!=null){if(e.isComposing)return;const x=quiz.q[quiz.i].a[+d.py],t=/[1-5]/.exec(v);x.l=clean(v);if(e.target.value!==x.l)e.target.value=x.l;if(t)act.tone({v:t[0]});pinDraw()}
+ const w=work[open];if(w&&role=='t'){if(d.fx!=null){w.items[d.fx].fix=v;$('#df'+d.fx).innerHTML=diff(S.subs.find(x=>x.id==open).items[d.fx].text,v)}else if(d.nt!=null)w.items[d.nt].note=v;else if(e.target.id=='cm')w.comment=v;store.set('cx-work-'+open,w)}});
+document.addEventListener('compositionend',e=>{if(e.target.dataset.py!=null||e.target.dataset.pb!=null)e.target.dispatchEvent(new Event('input',{bubbles:true}))});
+function start(d){
+ if(DEMO){$('#demo').hidden=false;if(d&&d.D&&d.D.books&&d.D.recs){key=d.key;tk=d.tk||'';form=d.form;D=d.D;role=d.role;tab=d.tab;quiz=d.quiz;open=d.open;work=d.work}window.claude?.hot?.snapshot?.(()=>({D:{...D,recs:D.recs},key,tk,form,role,tab,quiz,open,work}))}
+ if(!hash.has('t')&&!hash.has('s')&&tk&&!DEMO)role='t';
+ if(role=='s'?!key:!tk){draw(1);return}
+ draft=store.get(draftKey(),[]);pend=store.get(pendKey(),{});
+ load().then(()=>draw(1)).catch(e=>{if(!(e instanceof TypeError)&&/連結不對/.test(e.message)){busy=false;act.logout();return}$('#app').innerHTML=`<h2>打不開</h2><p>${esc(e instanceof TypeError?'網路連不上，請重新整理。':e.message)}</p>`})}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script></body></html>
