@@ -18,10 +18,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#101a15);--ink:light-dark(#17251e,#e9f1ec);--dim:light-dark(#52645a,#a3b7ab);--line:light-dark(#b9d6c6,#33503f);--soft:light-dark(#edf6f0,#1a2a21);--green:light-dark(#1d6b48,#2b8259);--gtext:light-dark(#1d6b48,#86d0a8);--red:light-dark(#c62f24,#ff8a7d);--redbg:light-dark(#fdeceA,#3a1d1a);--kai:"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB",serif}
+:root{color-scheme:light dark;--page:light-dark(#fffcf0,#101a15);--bg:light-dark(#fff,#16221c);--ink:light-dark(#17251e,#e9f1ec);--dim:light-dark(#52645a,#a3b7ab);--line:light-dark(#d9d3b0,#33503f);--soft:light-dark(#faf3da,#1f3127);--green:light-dark(#1d6b48,#2b8259);--gtext:light-dark(#1d6b48,#86d0a8);--red:light-dark(#c62f24,#ff8a7d);--redbg:light-dark(#fdeceA,#3a1d1a);--kai:"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB",serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{height:100%}
-body{margin:0;min-height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+body{margin:0;min-height:100%;display:flex;flex-direction:column;background:var(--page);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
 button,input,textarea,select{font:inherit;color:inherit}button{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 16px;cursor:pointer;touch-action:manipulation}
 button.go{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--gtext);outline-offset:2px}
@@ -47,9 +47,13 @@ nav button{flex:1;max-width:220px;border:0;border-radius:0;min-height:60px;borde
 <div id="demo" hidden><div class="row"><span class="grow">示範版：可以隨便試，關掉就清空。</span><button data-act="role" data-v="s">學生</button><button data-act="role" data-v="t">老師</button></div></div>
 <header class="row"><h1 class="grow"><button data-act="home">中文練習簿</button></h1><span id="who"></span><button id="tin" data-act="role" data-v="t" hidden>老師</button><button id="out" data-act="logout" hidden>登出</button><i id="sync" hidden></i></header>
 <style>
-.lessons{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}.lessons button{flex:none}.lessons [aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
-.words{display:flex;flex-wrap:wrap;gap:8px}.words button{font:400 21px/1.3 var(--kai);padding:7px 13px}.words .used{background:var(--soft);color:var(--gtext)}.words .used::after{content:"✓";font-size:14px;margin-left:5px}.words .now{border:2px solid var(--green)}
-.sheet{border:2px solid var(--line);border-radius:4px}.sent{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:12px 14px;border:0;border-bottom:1px solid var(--line);width:100%;text-align:left;border-radius:0;background:none}.sent:last-child{border-bottom:0}
+.pickl{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:10px}.pickl .t{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.pickl .t>:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pickl .t>:last-child{flex:none}
+.prog{display:block;height:8px;border-radius:4px;background:light-dark(#f1e6bd,#33503f);overflow:hidden;margin-top:7px}.prog i{display:block;height:100%;background:var(--green)}
+.plist{border:1px solid var(--line);border-radius:10px;overflow:hidden}.plist .pickl{border:0;border-bottom:1px solid var(--line);border-radius:0}.plist .pickl:last-child{border-bottom:0}.plist [aria-pressed=true]{background:var(--soft)}
+.phead{position:sticky;top:-20px;background:var(--bg);display:flex;justify-content:space-between;align-items:center;margin:-20px 0 0;padding:16px 0 12px;z-index:1}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}.pg{display:grid;grid-template-columns:72px 1fr 64px;gap:10px;align-items:center;padding:5px 0;font-size:15px}.pg .prog{margin:0}.pg span:last-child{text-align:right}
+.words{display:flex;flex-wrap:wrap;gap:8px}.words button{font:400 21px/1.3 var(--kai);padding:7px 13px}.words .used{background:light-dark(#edf6f0,#1a2a21);border-color:light-dark(#b9d6c6,#33503f);color:var(--gtext)}.words .used::after{content:"✓";font-size:14px;margin-left:5px}.words .now{border:2px solid var(--green)}
+.sheet{background:var(--bg);border:2px solid var(--line);border-radius:4px}.sent{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:12px 14px;border:0;border-bottom:1px solid var(--line);width:100%;text-align:left;border-radius:0;background:none}.sent:last-child{border-bottom:0}
 .sent b{font:700 20px/1.5 var(--kai);color:var(--gtext)}.sent span{font:400 20px/1.5 var(--kai);overflow-wrap:anywhere}.sent.empty{min-height:56px}
 .cells{display:flex;gap:0;flex-wrap:wrap}.cell{width:72px;height:72px;margin:0 -1px -1px 0;border:1px solid var(--green);display:grid;place-items:center;font:400 50px/1 var(--kai);background:linear-gradient(var(--line),var(--line)) 50% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
 dialog{border:0;padding:20px 16px 24px;width:100%;max-width:640px;margin:auto auto 0;border-radius:14px 14px 0 0;background:var(--bg);color:var(--ink);max-height:92dvh;overflow:auto}dialog::backdrop{background:#0008}@media(min-width:700px){dialog{margin:auto;border-radius:14px}}
@@ -598,6 +602,7 @@ const why=(typed,right)=>{const out=new Set(),A=syls(typed),B=syls(right);B.forE
   if(x!==y){const p=PAIRS.find(([,f])=>f(x)===f(y));out.add(x===tongyong(y)?'通用拼音？':p?p[0]:'拼法')}
   if(a.slice(-1)!==b.slice(-1))out.add('聲調')});return [...out].join('、')};
 /* ---------- 教材 ---------- */
+const kp=(w,p)=>w+'|'+p,quizWords=a=>a.filter(x=>/^[\u4e00-\u9fff]{1,3}$/.test(x.w)&&syls(x.p).length==x.w.length);let multi=new Set; // multi：課本裡有兩種讀音的字，例如「長」
 let LESSONS=BOOK0,ALL=[],quizable=[],VOL=BOOK0_VOL;
 const cn=s=>String(s??'').normalize('NFKC').trim();
 const volOf=v=>{v=cn(v).replace(/[第冊册\s]/g,'');const m=/^([一二三四五六七八九])?(十)?([一二三四五六七八九])?$/.exec(v),d=c=>c?'一二三四五六七八九'.indexOf(c)+1:0;return v&&m&&(m[2]||v.length==1)?String(m[2]?(d(m[1])||1)*10+d(m[3]):d(v)):v};
@@ -616,21 +621,30 @@ const lessonsOf=(ver,vol,extra)=>{const a=isB0(ver,vol)?[...BOOK0]:[];for(const 
 function useBook(b){LESSONS=lessonsOf(b.ver,b.vol,b.lessons);VOL=b.vol;
 ALL=LESSONS.flatMap((l,i)=>l.words.map(([w,p,g])=>({w,p,g,l:i+1})));
 if(!LESSONS[lesson-1]?.words.length)lesson=LESSONS.findIndex(l=>l.words.length)+1;
-quizable=ALL.filter(x=>/^[\u4e00-\u9fff]{1,3}$/.test(x.w)&&syls(x.p).length==x.w.length)}
+quizable=quizWords(ALL);const rd=new Map();for(const x of ALL)if(x.p)rd.set(x.w,(rd.get(x.w)||new Set).add(x.p));multi=new Set([...rd].filter(([,v])=>v.size>1).map(([w])=>w))}
 const pick=a=>a[Math.floor(Math.random()*a.length)],mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const hard=x=>syls(x.p).some(s=>/^([zcs]h?|[rjqx])|ng\d|ü/.test(s));
+const uniqW=a=>{const m=new Map();for(const x of a)if(!m.has(kp(x.w,x.p)))m.set(kp(x.w,x.p),x);return [...m.values()]};
+// 答對過一次就算完成；造句前打對的也算。讀音不同的同一個字分開算
+const doneOf=(pin,subs)=>new Set([...pin.filter(r=>r.ok).map(r=>kp(r.word,r.right)),...subs.flatMap(s=>s.items).filter(x=>x.pyok=='對'&&x.right).map(x=>kp(x.w,x.right))]);
+const myDone=()=>doneOf(S.pinyin,S.subs);
+const progOf=(l,done)=>{const a=uniqW(quizWords(l.words.map(([w,p])=>({w,p}))));return[a.filter(x=>done.has(kp(x.w,x.p))).length,a.length]};
+/* 出題：4 題是這一課還沒完成的字，2 題複習；最近 3 次答對的字先休息 */
 function makeQuiz(L,past){
-  const uniq=new Map();for(const x of quizable)if(x.l<=L&&!uniq.has(x.w))uniq.set(x.w,x);
-  const pool=mix([...uniq.values()]),weak={};past.filter(r=>!r.ok).forEach(r=>r.tag.split('、').forEach(t=>weak[t]=(weak[t]||0)+1));
-  const found=[];
-  for(const [name,f] of [...PAIRS,['聲調',null]]){const by=new Map();
-    for(const x of pool)for(const s of new Set(syls(x.p))){const k=f?f(s.slice(0,-1)):s.slice(0,-1),v=f?k&&s.slice(0,-1):s.slice(-1);if(s.endsWith('5'))continue;if(!by.has(k))by.set(k,[]);by.get(k).push([v,x])}
+  const all=uniqW(quizable),done=myDone(),weak={},ses=quizzes().sort((a,b)=>a.at<b.at?-1:a.at>b.at?1:0).slice(-3),rest=new Set(ses.flatMap(q=>q.rows.filter(r=>r.ok).map(r=>kp(r.word,r.right))));
+  past.filter(r=>!r.ok).forEach(r=>r.tag.split('、').forEach(t=>weak[t]=(weak[t]||0)+1));
+  const id=x=>kp(x.w,x.p),awake=x=>!rest.has(id(x)),cur=mix(uniqW(quizable.filter(x=>x.l==L))),old=mix(all.filter(x=>x.l<L)),todoW=cur.filter(x=>!done.has(id(x)));
+  const q=[],has=x=>q.some(y=>y.w==x.w),add=(list,n)=>{for(const x of list){if(q.length>=n)break;if(!has(x))q.push(x)}};
+  // 先找這一課裡容易混淆的一對
+  const found=[];for(const [name,f] of [...PAIRS,['聲調',null]]){const by=new Map();
+    for(const x of todoW)for(const s of new Set(syls(x.p))){if(s.endsWith('5'))continue;const k=f?f(s.slice(0,-1)):s.slice(0,-1),v=f?s.slice(0,-1):s.slice(-1);if(!by.has(k))by.set(k,[]);by.get(k).push([v,x])}
     const c=[];for(const g of by.values())for(const [v,x] of g)for(const [u,y] of g)if(v<u&&x.w!==y.w&&![...x.w].some(ch=>y.w.includes(ch)))c.push([x,y]);
-    if(c.length){const near=c.filter(p=>p.some(x=>x.l==L));found.push({name,c:near.length?near:c,k:Math.random()*(1+2*(weak[name]||0))*(name=='聲調'?.6:1)})}}
-  found.sort((a,b)=>b.k-a.k);const q=[],has=w=>q.some(x=>x.w==w);
-  for(const f of found){if(q.length>=4)break;const p=pick(f.c);if(!p.some(x=>has(x.w)))q.push(...p)}
-  const wrong=new Set(past.filter(r=>!r.ok).slice(-20).map(r=>r.word));
-  for(const x of [...pool.filter(x=>wrong.has(x.w)).slice(0,1),...pool.filter(x=>x.l==L&&hard(x)),...pool.filter(x=>x.l==L),...pool]){if(q.length>=6)break;if(!has(x.w))q.push(x)}
+    if(c.length)found.push({c,k:Math.random()*(1+2*(weak[name]||0))*(name=='聲調'?.6:1)})}
+  found.sort((a,b)=>b.k-a.k);for(const f of found){if(q.length>=4)break;const p=pick(f.c);if(!p.some(has))q.push(...p)}
+  add(todoW.filter(hard),4);add(todoW,4);add(cur.filter(awake),4);
+  const miss=mix(misses()).map(m=>all.find(x=>x.w==m.w&&x.p==m.p)).filter(Boolean);
+  const mw=miss.filter(awake);
+  add([...mw.slice(0,1),...old.filter(x=>awake(x)&&done.has(id(x))).slice(0,1),...mw,...old.filter(awake),...todoW,...cur.filter(awake),...old,...cur],6);
   return q.length==6?[0,2,4,1,3,5].map(i=>q[i]):mix(q)}
 
 /* ---------- 標出改了哪裡 ---------- */
@@ -693,7 +707,12 @@ let flushing=false;async function flush(){if(DEMO||flushing||role!='s'||!key)ret
 addEventListener('online',()=>flush());
 
 /* ---------- 學生 ---------- */
-const lessonBar=(cur,mine)=>`<div class="lessons" role="group" aria-label="選課">${LESSONS.map((l,i)=>l.words.length?`<button data-act="lesson" data-v="${i+1}" aria-pressed="${cur==i+1}">第 ${i+1} 課</button>`:'').join('')}${mine?`<button data-act="lesson" data-v="0" aria-pressed="${cur==0}">我的單字</button>`:''}</div>`;
+const progBar=([d,t])=>`<span class="prog"><i style="width:${t?d/t*100:0}%"></i></span>`;
+// 一課一行；m 是 p（拼音，有進度）或 w（造句，只有課名）
+const lessonRow=(i,m,done)=>{const l=LESSONS[i-1],p=m=='p'?progOf(l,done):null;return `<span class="t"><span><b>第 ${i} 課</b>　${esc(l.title)}</span>${p?`<span class="dim">${p[1]&&p[0]==p[1]?'✓ ':''}${p[0]}／${p[1]}</span>`:'<span></span>'}</span>${p?progBar(p):''}`};
+const lessonBtn=(cur,m)=>`<button class="pickl" data-act="pick" data-v="${m}" aria-haspopup="dialog"><span style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center"><span>${cur?lessonRow(cur,m,m=='p'?myDone():null):'<b>我的單字</b>'}</span><span aria-hidden="true">▾</span></span></button>`;
+function pickDlg(m){const cur=m=='p'?lesson||first():lesson,done=m=='p'?myDone():null;dlg(`<div class="phead"><h2>選一課</h2><button data-act="close">關閉</button></div><div class="plist">${LESSONS.map((l,i)=>l.words.length?`<button class="pickl" data-act="lesson" data-v="${i+1}" aria-pressed="${cur==i+1}">${lessonRow(i+1,m,done)}</button>`:'').join('')}${m=='w'?`<button class="pickl" data-act="lesson" data-v="0" aria-pressed="${cur==0}"><b>我的單字</b></button>`:''}</div>`);
+  const c=$('#dlg [aria-pressed=true]');if(c){c.focus({preventScroll:true});c.scrollIntoView({block:'center'})}}
 const vLogin=()=>`<form class="login gap" data-form="login"><h2>你好！</h2><label for="ln">請寫你的名字</label><input id="ln" maxlength="30" autocomplete="name" autocapitalize="off" spellcheck="false" required><p class="note" id="lerr" role="alert"></p><button class="go">進入</button>${DEMO?'<p class="dim">示範版可以寫「小林」或「安娜」，也可以寫一個新名字。</p>':''}</form>`;
 const vTeach=()=>`<form class="login gap" data-form="tlogin"><h2>老師登入</h2><label for="tp">密碼</label><input id="tp" type="password" maxlength="60" autocomplete="current-password" required><p class="note" id="lerr" role="alert"></p><button class="go">進入</button><button type="button" data-act="role" data-v="s">回到學生登入</button>${DEMO?'<p class="dim">示範版的密碼是 demo1234。</p>':''}</form>`;
 const vNew=n=>`<div class="login gap"><h2>第一次來嗎？</h2><p>你的名字是</p><p style="font:700 30px/1.4 var(--kai);overflow-wrap:anywhere">${esc(n)}</p><p>下次也要寫一樣的名字。</p><button class="go" data-act="join" data-n="${esc(n)}">對，開始</button><button data-act="rename" data-n="${esc(n)}">不對，再寫一次</button></div>`;
@@ -704,13 +723,13 @@ function vWrite(){
   const list=lesson?LESSONS[lesson-1].words.map(x=>x[0]):S.words.map(x=>x.w);
   const nr=todo().length;return `${nr&&!rs?`<div class="todo"><span>老師改好 ${nr} 句了，可以錄音了。</span><button class="go" data-act="tab" data-v="rec">錄音</button></div>`:''}<section class="gap"><div><p id="today" style="font:700 19px/1.4 var(--kai);color:var(--gtext)">${dateOf(now())}</p><h2>寫 3–5 個句子</h2></div><div class="sheet">${draft.map((x,i)=>`<button class="sent" data-act="edit" data-i="${i}"><b>${esc(x.w)}</b><span>${esc(x.text)}</span></button>`).join('')}${n<3?Array(3-n).fill('<div class="sent empty"></div>').join(''):''}</div>
   <button class="go" data-act="submit" ${n<3?'disabled':''}>${n<3?`再寫 ${3-n} 句就可以送出`:`送出 ${n} 句`}</button></section>
-  <section><h3>選一個單字</h3>${lessonBar(lesson,true)}<p class="dim" style="margin-bottom:10px">${lesson?esc(LESSONS[lesson-1].title)+'　✓ 是寫過的字':ALL.length?'把單字本上的字加進來。':noBook}</p>
+  <section><h3>選一個單字</h3><div style="margin:8px 0 10px">${lessonBtn(lesson,'w')}</div><p class="dim" style="margin-bottom:10px">${lesson?'✓ 是寫過的字':ALL.length?'把單字本上的字加進來。':noBook}</p>
   <div class="words">${list.map(chip).join('')}<button data-act="new" style="border-style:dashed">＋我的單字</button></div></section>`}
 /* 造句前先打拼音：pend 記住剛打過、還沒送出的字 */
 let pw=null,pend={};const pendKey=()=>'cx-py-'+key,savePend=()=>store.set(pendKey(),pend);
 const answer=w=>{const l=lesson?LESSONS[lesson-1].words.find(x=>x[0]==w):null;return l?l[1]:ALL.find(x=>x.w==w&&x.p)?.p||''};
 const nSyl=w=>syls(answer(w)).length||(w.match(/[\u4e00-\u9fff]/g)||[]).length;
-const knows=w=>{const h=S.subs.flatMap(s=>s.items).filter(x=>x.w==w&&x.py);return h.length>0&&h.at(-1).pyok!='錯'};
+const knows=w=>{const h=S.subs.flatMap(s=>s.items).filter(x=>x.w==w&&x.py&&(!x.right||!answer(w)||x.right==answer(w)));return h.length>0&&h.at(-1).pyok!='錯'};
 const pyLine=x=>x.py?`<p>他打的拼音：${x.pyok=='錯'?`<del>${esc(show(x.py))}</del>${x.right?` <strong>${esc(show(x.right))}</strong>`:''}`:`<span class="${x.pyok?'ok':''}">${x.pyok?'✓ ':''}${esc(show(x.py))}</span>`}</p>`:'';
 const myPy=x=>pyLine(x).replace('他打的拼音','拼音');
 function pyDlg(w){const p=answer(w),n=nSyl(w),cs=[...w],same=cs.length==n;pw={w,p,tries:0,f:0,a:Array.from({length:n},()=>({l:'',t:''}))};
@@ -734,20 +753,20 @@ function wordDlg(w,i){
   <div class="row"><button class="go grow">${old?'改好了':'加入'}</button>${old?'<button type="button" data-act="drop" data-i="'+i+'">刪掉這句</button>':''}${!old&&src=='我的單字'?`<button type="button" data-act="delword" data-w="${esc(w)}">刪除單字</button>`:''}<button type="button" data-act="close">取消</button></div></form>`);$('#txt').focus()}
 const vPin=()=>{
   if(!quizable.length)return `<section class="gap"><h2>拼音練習</h2><p>${noBook}</p></section>`;
-  if(!quiz)return `<section class="gap"><h2>拼音練習</h2><p>看字，打出漢語拼音，再選聲調。一次 6 題。</p>${lessonBar(lesson||first())}<p class="dim">題目從第 1 課到第 ${lesson||first()} 課的單字裡出。</p><button class="go" data-act="quiz">開始</button>${missBtn()}</section>`;
-  if(quiz.done){const ok=quiz.q.filter(x=>x.ok).length;return `<section class="gap"><h2>答對 ${ok} 題，共 ${quiz.q.length} 題</h2><div class="sheet">${quiz.q.map((x,i)=>`<div class="res ${x.ok?'':'bad'}"><b>${esc(x.w)}</b><div>${x.ok?`<span class="ok">✓ ${esc(show(x.typed))}</span>`:`<del>${esc(show(x.typed))}</del><br><strong>${esc(show(x.p))}</strong><br><span class="note">注意：${esc(x.tag)}</span>`}</div>${'speechSynthesis' in window?`<button data-act="say" data-w="${esc(x.w)}">聽</button>`:''}</div>`).join('')}</div>
+  if(!quiz)return `<section class="gap"><h2>拼音練習</h2><p>看字，打出漢語拼音，再選聲調。一次 6 題。</p>${lessonBtn(lesson||first(),'p')}<button class="go" data-act="quiz">開始</button>${missBtn()}</section>`;
+  if(quiz.done){const ok=quiz.q.filter(x=>x.ok).length;const pr=quiz.L?progOf(LESSONS[quiz.L-1],myDone()):null;return `<section class="gap"><h2>答對 ${ok} 題，共 ${quiz.q.length} 題</h2>${pr?`<div><p>${pr[0]==pr[1]?`第 ${quiz.L} 課的字都完成了！`:`第 ${quiz.L} 課完成 ${pr[0]}／${pr[1]}`}${pr[0]>quiz.n0?`　<span class="ok">＋${pr[0]-quiz.n0}</span>`:''}</p>${progBar(pr)}</div>`:''}<div class="sheet">${quiz.q.map((x,i)=>`<div class="res ${x.ok?'':'bad'}"><b>${esc(x.w)}</b><div>${x.ok?`<span class="ok">✓ ${esc(show(x.typed))}</span>`:`<del>${esc(show(x.typed))}</del><br><strong>${esc(show(x.p))}</strong><br><span class="note">注意：${esc(x.tag)}</span>`}</div>${'speechSynthesis' in window?`<button data-act="say" data-w="${esc(x.w)}">聽</button>`:''}</div>`).join('')}</div>
    <div class="row">${ok<quiz.q.length?'<button data-act="again" class="grow">再練錯的字</button>':''}${quiz.miss?(misses().length?`<button class="go grow" data-act="miss">再練錯過的字（${misses().length} 個）</button>`:'<button class="go grow" data-act="tab" data-v="pin">都練好了，回到選課</button>'):'<button class="go grow" data-act="quiz">再來 6 題</button>'}</div></section>`}
   const x=quiz.q[quiz.i],last=quiz.i==quiz.q.length-1;
-  return `<section><p class="dim" style="text-align:center;margin-bottom:14px">第 ${quiz.i+1} 題，共 ${quiz.q.length} 題</p><div class="syls">${[...x.w].map((c,i)=>`<div class="syl"><span class="cell">${c}</span><span class="pv" id="pv${i}"></span><input id="py${i}" data-py="${i}" aria-label="${c} 的拼音" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="en" maxlength="8" value="${esc(x.a[i].l)}"></div>`).join('')}</div>
+  return `<section><p class="dim" style="text-align:center;margin-bottom:14px">第 ${quiz.i+1} 題，共 ${quiz.q.length} 題</p><div class="syls">${[...x.w].map((c,i)=>`<div class="syl"><span class="cell">${c}</span><span class="pv" id="pv${i}"></span><input id="py${i}" data-py="${i}" aria-label="${c} 的拼音" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="en" maxlength="8" value="${esc(x.a[i].l)}"></div>`).join('')}</div>${x.g?`<p style="text-align:center;margin-top:10px">這裡的意思：${esc(x.g)}</p>`:''}
   <div class="tones" role="group" aria-label="聲調">${[['ˉ','一聲'],['ˊ','二聲'],['ˇ','三聲'],['ˋ','四聲'],['˙','輕聲']].map(([m,n],i)=>`<button data-act="tone" data-v="${i+1}">${m}<small>${n}</small></button>`).join('')}</div>
   <p class="dim" style="text-align:center;margin-bottom:16px">ü 請打 v。鍵盤請換成英文。</p><div class="row">${quiz.i?'<button data-act="prev">上一題</button>':''}<button class="go grow" data-act="next" id="next">${last?'送出':'下一題'}</button></div></section>`};
 function pinDraw(){const x=quiz.q[quiz.i];x.a.forEach((s,i)=>{$('#pv'+i).textContent=s.l?mark(s.l+(s.t||'')):'';$('#py'+i).classList.toggle('on',i==quiz.f)});document.querySelectorAll('.tones button').forEach(b=>b.setAttribute('aria-pressed',x.a[quiz.f].t==b.dataset.v));$('#next').disabled=x.a.some(s=>!s.l||!s.t)}
 const first=()=>LESSONS.findIndex(l=>l.words.length)+1;
 // 錯過的字：連續答對兩次就拿掉
 function misses(){const m=new Map(),ev=[...S.pinyin.map(r=>({w:r.word,p:r.right,ok:r.ok,at:r.at})),...S.subs.flatMap(s=>s.items.filter(x=>x.pyok&&x.right).map(x=>({w:x.w,p:x.right,ok:x.pyok=='對',at:s.at})))].map((x,i)=>[x,i]).sort(([a,i],[b,j])=>a.at<b.at?-1:a.at>b.at?1:i-j);
-  for(const [x] of ev){if(syls(x.p).length!=[...x.w].length)continue;const o=m.get(x.w);if(!x.ok)m.set(x.w,{w:x.w,p:x.p,n:0});else if(o&&++o.n>=2)m.delete(x.w)}return [...m.values()]}
+  for(const [x] of ev){if(syls(x.p).length!=[...x.w].length)continue;const k=kp(x.w,x.p),o=m.get(k);if(!x.ok)m.set(k,{w:x.w,p:x.p,n:0});else if(o&&++o.n>=2)m.delete(k)}return [...m.values()]}
 const missBtn=()=>{const n=misses().length;return n?`<button data-act="miss">練我錯過的字（${n} 個）</button><p class="dim">連續答對兩次，就會從這裡拿掉。</p>`:''};
-const startQuiz=q=>{quiz={i:0,f:0,q:q.map(x=>({w:x.w,p:x.p,a:[...x.w].map(()=>({l:'',t:''}))}))}};
+const startQuiz=q=>{quiz={i:0,f:0,q:q.map(x=>({w:x.w,p:x.p,g:multi.has(x.w)?ALL.find(y=>y.w==x.w&&y.p==x.p)?.g||'':'',a:[...x.w].map(()=>({l:'',t:''}))}))}};
 const items=(s,h)=>s.items.map(x=>`<div class="fix"><div class="row"><b class="grow">${esc(x.w)}</b><span class="dim">${esc(x.src)}</span></div>${s.status=='已發回'?`<p class="s">${diff(x.text,x.fix||x.text)}</p>${(x.fix||x.text)==x.text?'<p class="ok">✓ 句子正確</p>':`<p class="s">${esc(x.fix)}</p>`}${x.note?`<p class="note">${esc(x.note)}</p>`:''}`:`<p class="s">${esc(x.text)}</p>`}${role=='t'?pyLine(x):myPy(x)}</div>`).join('');
 /* ---------- 錄音 ---------- */
 // 只錄老師改好、還沒錄過的句子
@@ -830,8 +849,11 @@ function tBooks(){return `<section class="gap"><h2>教材</h2><div class="sheet"
  <label for="bw">單字，一行一個：單字、拼音、意思</label><textarea id="bw" data-lf="words" rows="7" required style="font:16px/1.7 inherit" placeholder="學校,xuéxiào,school&#10;老師,lao3shi1,teacher">${esc(form.words)}</textarea><p class="dim">可以從試算表選三欄直接貼上。拼音寫 xuéxiào 或 xue2xiao4 都可以；沒寫拼音的字只用來造句。</p>
  <p class="note" id="ferr" role="alert">${esc(ferr)}</p><button class="go">存這一課</button></form></section>`}
 const linkOf=s=>location.href.split('#')[0]+'#s='+s.token;
+function stuProg(s,r){const b=S.books.find(b=>b.ver==s.ver&&b.vol==s.vol||(isB0(b.ver,b.vol)&&isB0(s.ver,s.vol))),L=lessonsOf(s.ver,s.vol,b?.lessons),done=doneOf(r,S.subs.filter(x=>x.sid==s.id)),P=L.map(l=>progOf(l,done)),d=P.reduce((a,x)=>a+x[0],0),t=P.reduce((a,x)=>a+x[1],0);
+  return t?`<details data-pg="${esc(s.id)}" ${pgOpen.has(s.id)?'open':''}><summary>拼音進度：完成 ${d}／${t}　<span class="dim" style="font-weight:400">看每一課</span></summary>${P.map((x,i)=>x[1]?`<div class="pg"><span>第 ${i+1} 課</span>${progBar(x)}<span>${x[0]==x[1]?'✓ ':''}${x[0]}／${x[1]}</span></div>`:'').join('')}</details>`:''}
+const pgOpen=new Set;
 function tStud(){return `${S.students.map(s=>{const r=S.pinyin.filter(x=>x.sid==s.id),bad=r.filter(x=>!x.ok),c={};bad.forEach(x=>x.tag.split('、').forEach(t=>c[t]=(c[t]||0)+1));const top=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,6),max=top[0]?.[1]||1,my=S.words.filter(x=>x.sid==s.id);
-  return `<section class="gap"><div class="row"><h2 class="grow">${esc(s.name)}</h2><button data-act="copy" data-v="${esc(linkOf(s))}">複製專屬連結</button></div><label class="dim" for="bk${esc(s.id)}">使用的教材</label><select id="bk${esc(s.id)}" data-book="${esc(s.id)}">${bookOpts(s.ver,s.vol)}</select><p class="dim">交了 ${S.subs.filter(x=>x.sid==s.id).length} 份作業，拼音做了 ${r.length} 題，對了 ${r.length-bad.length} 題。</p>
+  return `<section class="gap"><div class="row"><h2 class="grow">${esc(s.name)}</h2><button data-act="copy" data-v="${esc(linkOf(s))}">複製專屬連結</button></div><label class="dim" for="bk${esc(s.id)}">使用的教材</label><select id="bk${esc(s.id)}" data-book="${esc(s.id)}">${bookOpts(s.ver,s.vol)}</select>${stuProg(s,r)}<p class="dim">交了 ${S.subs.filter(x=>x.sid==s.id).length} 份作業，拼音做了 ${r.length} 題，對了 ${r.length-bad.length} 題。</p>
   ${top.length?`<h3>常混淆的地方</h3><div>${top.map(([t,n])=>`<div class="bar"><span>${esc(t)}</span><i style="width:${n/max*100}%"></i><span>${n}</span></div>`).join('')}</div><h3>最近拼錯的字</h3><div class="sheet">${bad.slice(-12).reverse().map(x=>`<div class="res"><b>${esc(x.word)}</b><div>他打 <del>${esc(x.typed)}</del>，應該是 ${esc(show(x.right))}</div><span class="note">${esc(x.tag)}</span></div>`).join('')}</div>`:''}
   ${my.length?`<h3>他的單字本</h3><p style="font:400 20px/1.8 var(--kai)">${my.map(x=>esc(x.w)).join('、')}</p>`:''}</section>`}).join('')}
   <section><form class="gap" data-form="student"><h3><label for="sn">新增學生</label></h3><p class="dim">學生也可以自己寫名字加入，會先用《${BOOK0_VER}》第 ${BOOK0_VOL} 冊。</p><input id="sn" maxlength="30" placeholder="學生的名字，他登入時要寫一樣的" required><label for="sb">使用的教材</label><select id="sb">${bookOpts(BOOK0_VER,BOOK0_VOL)}</select><button class="go">新增</button></form></section>`}
@@ -844,8 +866,8 @@ function draw(top){
   const tabs=role=='s'?[['write','造句'],['pin','拼音'],['rec','錄音',todo().length],['back','批改',fresh().length]]:[['inbox','批改',[...S.subs,...S.recs].filter(x=>x.status=='待批改').length],['stud','學生'],['books','教材']];
   if(!tabs.some(t=>t[0]==tab))tab=tabs[0][0];
   $('#who').textContent=role=='s'?S.name:'老師';$('#nav').innerHTML=tabs.map(([k,n,c])=>`<button data-act="tab" data-v="${k}" ${k==tab?'aria-current="page"':''}>${n}${c?`<span class="badge">${c}</span>`:''}</button>`).join('');
-  const bar=$('.lessons')?.scrollLeft;$('#app').innerHTML={write:vWrite,pin:vPin,rec:vRec,back:vBack,inbox:tInbox,stud:tStud,books:tBooks}[tab]();
-  const lb=$('.lessons');if(lb){if(bar!=null&&!top)lb.scrollLeft=bar;else{const b=lb.querySelector('[aria-pressed=true]');if(b)lb.scrollLeft=b.offsetLeft-lb.offsetLeft-16}}
+  $('#app').innerHTML={write:vWrite,pin:vPin,rec:vRec,back:vBack,inbox:tInbox,stud:tStud,books:tBooks}[tab]();
+  
   if(tab=='pin'&&quiz&&!quiz.done){pinDraw();$('#py'+quiz.f).focus({preventScroll:true})}
   const rr=recOf();if(rr&&(tab=='back'||tab=='inbox'))loadClips(rr);if(top)scrollTo(0,0)}
 const saveDraft=()=>store.set(draftKey(),draft);
@@ -868,12 +890,12 @@ const act={
   if(same&&tab=='pin'&&quiz&&!quiz.done&&quiz.q.some(x=>x.a.some(s=>s.l)))return dlg('<div class="gap"><h2>不做了嗎？</h2><p>這次的答案不會留下來。</p><div class="row"><button class="grow" data-act="pdrop">不做了</button><button class="go grow" data-act="close">繼續做</button></div></div>');
   if(same&&tab=='rec'&&rs)return act.rquit();if((same&&tab=='pin')||quiz?.done)quiz=null;
   tab=b.v;open=null;lim=40;draw(1);refresh()},
- lesson:b=>{lesson=+b.v;store.set('cx-lesson',lesson);draw()},word:b=>{const i=draft.findIndex(x=>x.w==b.w);if(i>=0)return wordDlg(b.w,i);if(draft.length>=5)return toast('一次最多 5 句，先送出吧。');wordDlg(b.w)},
+ pick:b=>pickDlg(b.v),lesson:b=>{lesson=+b.v;store.set('cx-lesson',lesson);if($('#dlg').open)shut();draw()},word:b=>{const i=draft.findIndex(x=>x.w==b.w);if(i>=0)return wordDlg(b.w,i);if(draft.length>=5)return toast('一次最多 5 句，先送出吧。');wordDlg(b.w)},
  edit:b=>wordDlg(draft[b.i].w,+b.i),drop:b=>{draft.splice(+b.i,1);saveDraft();shut();draw()},close:shut,
  new:()=>{dlg(`<form class="gap" data-form="word"><h2>我的單字</h2><label for="nw">單字</label><input id="nw" maxlength="12" required style="font:400 24px var(--kai)"><label for="nm">意思（可以不寫）</label><input id="nm" maxlength="60"><div class="row"><button class="go grow">加入</button><button type="button" data-act="close">取消</button></div></form>`);$('#nw').focus()},
  delword:b=>run(async()=>{await api('delWord',{w:b.w});S.words=S.words.filter(x=>x.w!=b.w);shut();draw()}),
  submit:()=>run(async()=>{const id=store.get(draftKey()+'-id',null)||uid();store.set(draftKey()+'-id',id);const r=await call('submit',{id,items:draft});draft.forEach(x=>delete pend[x.w]);savePend();draft=[];saveDraft();store.set(draftKey()+'-id',null);await adopt(r);draw(1);toast('送出了！老師改好以後，會在「批改」看到。')},'正在送出…'),
- quiz:()=>{startQuiz(makeQuiz(lesson||first(),S.pinyin));draw(1)},again:()=>{const m=quiz.miss;startQuiz(quiz.q.filter(x=>!x.ok));quiz.miss=m;draw(1)},
+ quiz:()=>{const L=lesson||first(),n=progOf(LESSONS[L-1],myDone())[0];startQuiz(makeQuiz(L,S.pinyin));quiz.L=L;quiz.n0=n;draw(1)},again:()=>{const m=quiz.miss;startQuiz(quiz.q.filter(x=>!x.ok));quiz.miss=m;draw(1)},
  miss:()=>{startQuiz(mix(misses()).slice(0,6));quiz.miss=true;draw(1)},redoq:b=>{const q=quizzes().find(x=>x.id==b.id);startQuiz(q.rows.map(r=>({w:r.word,p:r.right})));open=null;tab='pin';draw(1)},
  pdrop:()=>{shut();quiz=null;draw(1)},home:()=>{if(role=='s'?key:tk)act.tab({v:role=='s'?'write':'inbox'})},
  tone:b=>{const x=quiz.q[quiz.i];x.a[quiz.f].t=b.v;if(x.a[quiz.f].l&&quiz.f<x.a.length-1&&!x.a[quiz.f+1].l){quiz.f++;$('#py'+quiz.f).focus()}pinDraw()},
@@ -895,6 +917,8 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.d
   run(async()=>{const r=await call('addLesson',{ver,vol,no,title:cn(form.title),words:p.ok});form={ver,vol,no:Math.min(no+1,60),title:'',words:''};await adopt(r);draw(1);toast(`存好了：第 ${vol} 冊第 ${no} 課，${p.ok.length} 個單字。`)})}});
 addEventListener('beforeunload',e=>{if(mr||rs?.q.some(x=>x.url&&!x.sent))e.preventDefault()});
 document.addEventListener('change',e=>{const rk=e.target.dataset.rk;if(rk){const on=e.target.checked,full=on&&picked().length>=MAXREC;todo().forEach(x=>{if(!picked().some(y=>y.k==x.k))off[x.k]=true});if(full)toast(`一次最多 ${MAXREC} 句。`);else off[rk]=!on;const y=scrollY;draw();scrollTo(0,y);return}if(e.target.id=='fs'){tf=e.target.value;lim=40;draw();return}const id=e.target.dataset.book;if(!id)return;const [ver,vol]=JSON.parse(e.target.value),old=S.students.find(x=>x.id==id);if(busy){draw();return}run(async()=>{try{await api('setBook',{id,ver,vol})}catch(x){draw();throw x}old.ver=ver;old.vol=vol;draw();toast(`${old.name} 改用 ${bookName(ver,vol)}。`)})});
+document.addEventListener('toggle',e=>{const k=e.target.dataset?.pg;if(k)e.target.open?pgOpen.add(k):pgOpen.delete(k)},true);
+$('#dlg').addEventListener('click',e=>{if(e.target==e.currentTarget&&$('#dlg .plist'))shut()});
 document.addEventListener('focusin',e=>{if(e.target.dataset.pb!=null&&pw){pw.f=+e.target.dataset.pb;pwDraw()}if(e.target.dataset.py!=null&&quiz&&!quiz.done){quiz.f=+e.target.dataset.py;pinDraw()}});
 document.addEventListener('keydown',e=>{if(e.target.dataset?.pb!=null&&!e.isComposing&&/^[1-5]$/.test(e.key)){e.preventDefault();act.ptone({v:e.key});return}if(e.target.dataset.py==null||e.isComposing)return;if(/^[1-5]$/.test(e.key)){e.preventDefault();act.tone({v:e.key})}else if(e.key=='Enter'&&!$('#next').disabled){e.preventDefault();act.next()}});
 document.addEventListener('input',e=>{const d=e.target.dataset,v=e.target.value;if(d.lf)form[d.lf]=v;
